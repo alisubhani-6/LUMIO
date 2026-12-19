@@ -51,7 +51,8 @@
   #nav{display:none}
   #island{
     --ow:min(92vw,390px);
-    display:block;position:fixed;z-index:110;top:var(--it,10px);left:50%;translate:-50% 0;
+    /* Centered with auto margins, not translate, so it stays centered while the width animates */
+    display:block;position:fixed;z-index:110;top:var(--it,10px);left:0;right:0;margin:0 auto;
     width:calc(var(--iw,126px) + 84px);height:var(--ih,37px);
     background:#000;color:#fff;border-radius:28px;overflow:hidden;
     isolation:isolate;
