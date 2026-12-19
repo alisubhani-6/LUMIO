@@ -50,19 +50,24 @@
 @media(max-width:860px){
   #nav{display:none}
   #island{
+    --ow:min(92vw,390px);
     display:block;position:fixed;z-index:110;top:var(--it,10px);left:50%;translate:-50% 0;
     width:calc(var(--iw,126px) + 84px);height:var(--ih,37px);
     background:#000;color:#fff;border-radius:28px;overflow:hidden;
+    isolation:isolate;
+    transform:scale(1);
     transition:width .6s cubic-bezier(.34,1.45,.4,1),height .6s cubic-bezier(.34,1.3,.4,1),border-radius .4s,transform .25s cubic-bezier(.34,1.5,.4,1);
-    animation:isl 1s .9s cubic-bezier(.34,1.5,.4,1) both;
+    animation:isl 1s .9s cubic-bezier(.34,1.5,.4,1) backwards;
     -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
   }
   #island.pressing{transform:scale(1.06)}
   @keyframes isl{from{scale:.4;opacity:0}}
-  #island.open{width:min(92vw,390px);border-radius:34px}
+  #island.open{width:var(--ow);border-radius:34px}
   .isl-row{
     height:var(--ih,37px);display:flex;align-items:center;justify-content:space-between;
-    padding:0 3px;transition:padding .4s;touch-action:manipulation;
+    padding:0 3px;transition:padding .4s;
   }
   .isl-row a{-webkit-touch-callout:none;-webkit-user-drag:none}
   #island.open .isl-row{padding:0 6px}
@@ -76,8 +81,12 @@
   .isl-mid.pop2{animation:pp .45s cubic-bezier(.34,1.6,.4,1)}
   @keyframes pp{from{scale:.5;opacity:0}}
   body.has-island .isl-mid,#island.open .isl-mid{visibility:hidden}
+
+  /* Menu keeps its final width so the text never re-wraps while the island grows */
   .isl-menu{
-    visibility:hidden;padding:12px 14px 16px;
+    visibility:hidden;box-sizing:border-box;
+    width:var(--ow);margin-left:calc((100% - var(--ow)) / 2);
+    padding:12px 14px 16px;
     display:grid;grid-template-columns:1fr 1fr;gap:10px;
     transition:visibility 0s .4s;
   }
@@ -89,11 +98,11 @@
     transition:opacity .3s,transform .4s cubic-bezier(.34,1.5,.4,1);
   }
   #island.open .isl-menu a{opacity:1;transform:none}
-  .isl-menu a:nth-child(2){transition-delay:.05s}
-  .isl-menu a:nth-child(3){transition-delay:.1s}
-  .isl-menu a:nth-child(4){transition-delay:.15s}
-  .isl-menu a:nth-child(5){transition-delay:.2s}
-  .isl-menu a:nth-child(6){transition-delay:.25s}
+  #island.open .isl-menu a:nth-child(2){transition-delay:.05s}
+  #island.open .isl-menu a:nth-child(3){transition-delay:.1s}
+  #island.open .isl-menu a:nth-child(4){transition-delay:.15s}
+  #island.open .isl-menu a:nth-child(5){transition-delay:.2s}
+  #island.open .isl-menu a:nth-child(6){transition-delay:.25s}
   .isl-menu .t1{background:var(--p,#CFA8F0)}
   .isl-menu .t2{background:var(--g,#6EC6A8)}
   .isl-menu .t3{background:var(--o,#EE5A20)}
@@ -172,17 +181,20 @@
   var islMenu = document.getElementById('islMenu');
   var islLabel = document.getElementById('islLabel');
 
+  // The template leaves extra spaces around the label
+  islLabel.textContent = islLabel.textContent.trim();
+
   function setIsland(open) {
     island.classList.toggle('open', open);
     islBtn.setAttribute('aria-expanded', open);
-    island.style.height = open ? (37 + islMenu.scrollHeight) + 'px' : '';
+    island.style.height = open ? (islRow.offsetHeight + islMenu.offsetHeight) + 'px' : '';
   }
 
   islBtn.addEventListener('click', function () {
     setIsland(!island.classList.contains('open'));
   });
 
-  // Dynamic Island long-press anywhere on the pill to open
+  // Long-press anywhere on the pill to open
   var holdTimer = null;
   var didLongPress = false;
   var startX = 0;
@@ -233,7 +245,7 @@
   window.addEventListener('pointercancel', endHold);
   islRow.addEventListener('pointerleave', cancelHold);
 
-  // Prevent trailing tap action (Home link or menu toggle) after a long-press
+  // Ignore the tap that follows a long-press
   islRow.addEventListener('click', function (e) {
     if (didLongPress) {
       e.preventDefault();
@@ -242,7 +254,6 @@
     }
   }, true);
 
-  // Block native mobile link preview / context menu while holding the pill
   islRow.addEventListener('contextmenu', function (e) {
     e.preventDefault();
   });
@@ -253,12 +264,23 @@
     });
   });
 
-  document.addEventListener('click', function (e) {
+  // pointerdown works on iOS, a plain click on the page does not
+  document.addEventListener('pointerdown', function (e) {
+    if (!island.classList.contains('open')) return;
     if (!island.contains(e.target)) setIsland(false);
   });
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') setIsland(false);
+  });
+
+  // Close the menu when the screen width changes (rotation)
+  var lastWidth = window.innerWidth;
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
+    setIsland(false);
   });
 
   // Desktop nav docks after scrolling
