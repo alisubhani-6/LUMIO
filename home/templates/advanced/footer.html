@@ -1,0 +1,211 @@
+<style>
+/* ===== SHARED MODERN FOOTER (Updated with Tutor Recruitment Strip) ===== */
+.site-footer{
+  margin-top:72px;
+  padding:52px 6vw 34px;
+  background:#0c0c0e;
+  color:#f5f5f7;
+  border-top:2px solid #000;
+  border-radius:40px 40px 0 0;
+}
+.ft-inner{max-width:1280px;margin:auto}
+
+/* Prominent Become a Tutor Banner */
+.ft-tutor-banner{
+  background:var(--o,#EE5A20);
+  color:#000;
+  border:2px solid #fff;
+  border-radius:30px;
+  padding:clamp(24px,3.6vw,38px) clamp(24px,4vw,44px);
+  margin-bottom:48px;
+  display:grid;
+  grid-template-columns:1.35fr auto;
+  gap:24px;
+  align-items:center;
+  box-shadow:6px 6px 0 rgba(255,255,255,.18);
+}
+.ft-tutor-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#fff;border:2px solid #000;border-radius:999px;
+  padding:4px 13px;font-size:12px;font-weight:700;letter-spacing:.4px;
+  margin-bottom:10px;
+}
+.ft-tutor-banner h3{
+  font:400 clamp(26px,3.2vw,40px) 'Young Serif',Georgia,serif;
+  line-height:1.08;margin-bottom:6px;color:#000;
+}
+.ft-tutor-banner p{
+  font-size:15px;color:#141414;max-width:52ch;margin:0;
+}
+.ft-tutor-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:#000;color:#fff;border:2px solid #000;border-radius:999px;
+  padding:15px 30px;font:600 16px 'Inter',sans-serif;white-space:nowrap;
+  transition:transform .2s,background .2s,color .2s;
+}
+.ft-tutor-cta:hover{
+  background:#fff;color:#000;transform:translateY(-3px);
+}
+
+/* Main Footer Grid */
+.ft-top{
+  display:grid;
+  grid-template-columns:1.45fr 1fr 1fr 1.25fr;
+  gap:38px 34px;
+  padding-bottom:42px;
+  border-bottom:1px solid rgba(255,255,255,.14);
+}
+.ft-brand{
+  display:inline-flex;align-items:center;gap:10px;
+  font:400 26px 'Young Serif',Georgia,serif;color:#fff;margin-bottom:14px;
+}
+.ft-brand i{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--p,#CFA8F0);border:2px solid #fff;
+  display:grid;place-items:center;font-style:normal;font-size:19px;color:#000;
+}
+.ft-desc{
+  color:#b6b8c0;font-size:15px;max-width:34ch;margin-bottom:22px;line-height:1.65;
+}
+.ft-socials{display:flex;gap:10px}
+.ft-socials a{
+  width:40px;height:40px;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.24);
+  display:grid;place-items:center;color:#fff;
+  transition:background .25s,color .25s,border-color .25s,transform .25s;
+}
+.ft-socials a:hover{
+  background:var(--g,#6EC6A8);border-color:var(--g,#6EC6A8);
+  color:#000;transform:translateY(-3px);
+}
+.ft-col h4{
+  font:400 18px 'Young Serif',Georgia,serif;
+  color:#fff;margin-bottom:16px;letter-spacing:.01em;
+}
+.ft-col ul{list-style:none;display:grid;gap:10px;padding:0;margin:0}
+.ft-col ul a{
+  color:#b6b8c0;font-size:15px;
+  transition:color .2s,padding-left .2s;display:inline-block;
+}
+.ft-col ul a:hover{color:var(--p,#CFA8F0);padding-left:4px}
+
+.ft-contact-card{
+  background:rgba(255,255,255,.05);
+  border:1.5px solid rgba(255,255,255,.14);
+  border-radius:24px;padding:22px;
+}
+.ft-contact-card p{font-size:14px;color:#c7c9d1;margin-bottom:8px}
+.ft-contact-card a.ft-mail{
+  display:inline-block;font-weight:600;color:var(--g,#6EC6A8);
+  margin-bottom:14px;font-size:15px;word-break:break-all;
+}
+.ft-contact-card a.ft-mail:hover{text-decoration:underline}
+.ft-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.ft-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;
+  border:1.5px solid var(--p,#CFA8F0);background:var(--p,#CFA8F0);color:#000;
+  transition:transform .2s,background .2s,color .2s;
+}
+.ft-btn:hover{transform:translateY(-2px);background:#fff;border-color:#fff}
+.ft-btn.ghost{
+  background:transparent;color:#fff;border-color:rgba(255,255,255,.32);
+}
+.ft-btn.ghost:hover{background:#fff;color:#000;border-color:#fff}
+
+.ft-bottom{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:16px;padding-top:26px;font-size:14px;color:#8e929e;
+}
+.ft-legal{display:flex;gap:20px;flex-wrap:wrap}
+.ft-legal a:hover{color:#fff}
+
+@media(max-width:960px){
+  .ft-tutor-banner{grid-template-columns:1fr;text-align:left}
+  .ft-tutor-cta{justify-self:start}
+  .ft-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .site-footer{padding:42px 6vw 28px;border-radius:26px 26px 0 0}
+  .ft-top{grid-template-columns:1fr;gap:30px}
+  .ft-tutor-cta{width:100%}
+  .ft-bottom{flex-direction:column;text-align:center}
+}
+</style>
+
+<footer class="site-footer" id="contact">
+  <div class="ft-inner">
+
+    <!-- Prominent Become a Tutor Banner -->
+    <div class="ft-tutor-banner">
+      <div>
+        <span class="ft-tutor-eyebrow">TEACH WITH LUMIO · HIRING GLOBALLY</span>
+        <h3>Love teaching? Join our vetted tutor network.</h3>
+        <p>Set your own hours, teach 1-to-1 students across 40+ countries, and get paid weekly with zero commission headaches.</p>
+      </div>
+      <a class="ft-tutor-cta" href="{% url 'become_tutor' %}">Become a Tutor →</a>
+    </div>
+
+    <div class="ft-top">
+      <div>
+        <a class="ft-brand" href="{% url 'home' %}"><i>L</i>Lumio</a>
+        <p class="ft-desc">One-to-one online tutoring and sacred Quranic instruction designed to build lasting confidence for learners across the globe.</p>
+        <div class="ft-socials" aria-label="Social Media">
+          <a href="#contact" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#contact" aria-label="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+          </a>
+          <a href="#contact" aria-label="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="ft-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="{% url 'how' %}">How it works</a></li>
+          <li><a href="{% url 'tutors' %}">Tutors</a></li>
+          <li><a href="{% url 'why' %}">Why Lumio</a></li>
+          <li><a href="{% url 'quran' %}">Quran Academy</a></li>
+          <li><a href="{% url 'contact' %}">Contact us</a></li>
+        </ul>
+      </div>
+
+      <div class="ft-col">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="{% url 'home' %}#subjects">Maths &amp; Science</a></li>
+          <li><a href="{% url 'home' %}#subjects">Coding &amp; Languages</a></li>
+          <li><a href="{% url 'quran' %}#recitation">Qira'at &amp; Tajweed</a></li>
+          <li><a href="{% url 'become_tutor' %}">Teach at Lumio</a></li>
+        </ul>
+      </div>
+
+      <div class="ft-col">
+        <h4>Get Started</h4>
+        <div class="ft-contact-card">
+          <p>Matched with a tutor within 24 hours · 40+ countries supported.</p>
+          <a class="ft-mail" href="mailto:hello@lumio.edu">hello@lumio.edu</a>
+          <div class="ft-actions">
+            <a class="ft-btn" href="{% url 'book_free_lesson' %}">Free Lesson</a>
+            <a class="ft-btn ghost" href="#hero">Top ↑</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft-bottom">
+      <span>© 2026 Lumio Tutoring. All rights reserved.</span>
+      <div class="ft-legal">
+        <a href="{% url 'contact' %}">Privacy Policy</a>
+        <a href="{% url 'contact' %}">Terms of Service</a>
+        <a href="{% url 'contact' %}">Safeguarding</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% include 'advanced/chatbot.html' %}

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your free lesson request</title>
+</head>
+<body style="margin:0;padding:0;background:#f4ecfb;font-family:Arial,Helvetica,sans-serif;color:#000000;">
+
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">
+  We got your free lesson request. A tutor match is on the way within 24 hours.
+</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4ecfb;">
+<tr>
+<td align="center" style="padding:24px 12px;">
+
+  <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;border:2px solid #000000;border-radius:24px;border-collapse:separate;overflow:hidden;">
+
+    <!-- header -->
+    <tr>
+      <td style="background:#CFA8F0;padding:22px 28px;border-bottom:2px solid #000000;">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+          <tr>
+            <td width="40" height="40" align="center" valign="middle" style="background:#000000;color:#ffffff;font-family:Georgia,serif;font-size:22px;border-radius:20px;">L</td>
+            <td style="padding-left:12px;font-family:Georgia,serif;font-size:24px;color:#000000;">Lumio</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <!-- intro -->
+    <tr>
+      <td style="padding:32px 28px 8px 28px;">
+        <h1 style="margin:0 0 14px 0;font-family:Georgia,serif;font-weight:normal;font-size:32px;line-height:1.15;color:#000000;">
+          Your free lesson request is in!
+        </h1>
+        <p style="margin:0 0 14px 0;font-size:16px;line-height:1.6;color:#1a1a1a;">
+          Hi {{ greeting_name }},
+        </p>
+        <p style="margin:0 0 18px 0;font-size:16px;line-height:1.6;color:#1a1a1a;">
+          Thank you for choosing Lumio. We have received the request for
+          <strong>{{ booking.student_name }}</strong> and we are already
+          looking for the right tutor.
+        </p>
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+          <tr>
+            <td style="background:#EE5A20;color:#ffffff;font-size:14px;font-weight:bold;letter-spacing:1px;padding:8px 16px;border:2px solid #000000;border-radius:20px;">
+              REF: {{ booking.reference_code }}
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <!-- details -->
+    <tr>
+      <td style="padding:24px 28px 8px 28px;">
+        <h2 style="margin:0 0 12px 0;font-family:Georgia,serif;font-weight:normal;font-size:22px;color:#000000;">Your request</h2>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:2px solid #000000;border-radius:16px;border-collapse:separate;">
+          <tr>
+            <td style="padding:12px 16px;font-size:12px;color:#555555;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #e5e5e5;" width="38%">Student</td>
+            <td style="padding:12px 16px;font-size:15px;font-weight:bold;border-bottom:1px solid #e5e5e5;">{{ booking.student_name }}</td>
+          </tr>
+          <tr>
+            <td style="padding:12px 16px;font-size:12px;color:#555555;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #e5e5e5;">Subject</td>
+            <td style="padding:12px 16px;font-size:15px;font-weight:bold;border-bottom:1px solid #e5e5e5;">{{ booking.get_subject_display }}</td>
+          </tr>
+          <tr>
+            <td style="padding:12px 16px;font-size:12px;color:#555555;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #e5e5e5;">Curriculum</td>
+            <td style="padding:12px 16px;font-size:15px;font-weight:bold;border-bottom:1px solid #e5e5e5;">{{ booking.get_curriculum_display }}</td>
+          </tr>
+          <tr>
+            <td style="padding:12px 16px;font-size:12px;color:#555555;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #e5e5e5;">Days</td>
+            <td style="padding:12px 16px;font-size:15px;font-weight:bold;border-bottom:1px solid #e5e5e5;">{{ booking.preferred_days }}</td>
+          </tr>
+          <tr>
+            <td style="padding:12px 16px;font-size:12px;color:#555555;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #e5e5e5;">Time</td>
+            <td style="padding:12px 16px;font-size:15px;font-weight:bold;border-bottom:1px solid #e5e5e5;">{{ booking.preferred_time }}</td>
+          </tr>
+          <tr>
+            <td style="padding:12px 16px;font-size:12px;color:#555555;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #e5e5e5;">Time zone</td>
+            <td style="padding:12px 16px;font-size:15px;font-weight:bold;border-bottom:1px solid #e5e5e5;">{{ booking.country_timezone }}</td>
+          </tr>
+          <tr>
+            <td style="padding:12px 16px;font-size:12px;color:#555555;text-transform:uppercase;letter-spacing:1px;">Contact via</td>
+            <td style="padding:12px 16px;font-size:15px;font-weight:bold;">{{ booking.get_preferred_contact_display }} ({{ booking.phone }})</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <!-- next steps -->
+    <tr>
+      <td style="padding:24px 28px 8px 28px;">
+        <h2 style="margin:0 0 14px 0;font-family:Georgia,serif;font-weight:normal;font-size:22px;color:#000000;">What happens next</h2>
+
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+          <tr>
+            <td width="40" valign="top" style="padding-bottom:14px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+                <td width="32" height="32" align="center" valign="middle" style="background:#6EC6A8;border:2px solid #000000;border-radius:16px;font-weight:bold;font-size:15px;">1</td>
+              </tr></table>
+            </td>
+            <td valign="top" style="padding-bottom:14px;font-size:15px;line-height:1.55;color:#1a1a1a;">
+              <strong>We find your match.</strong> We pair you with a vetted tutor within 24 hours.
+            </td>
+          </tr>
+          <tr>
+            <td width="40" valign="top" style="padding-bottom:14px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+                <td width="32" height="32" align="center" valign="middle" style="background:#6EC6A8;border:2px solid #000000;border-radius:16px;font-weight:bold;font-size:15px;">2</td>
+              </tr></table>
+            </td>
+            <td valign="top" style="padding-bottom:14px;font-size:15px;line-height:1.55;color:#1a1a1a;">
+              <strong>We get in touch.</strong> Our team contacts you on {{ booking.get_preferred_contact_display }} to confirm the lesson time.
+            </td>
+          </tr>
+          <tr>
+            <td width="40" valign="top" style="padding-bottom:6px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+                <td width="32" height="32" align="center" valign="middle" style="background:#6EC6A8;border:2px solid #000000;border-radius:16px;font-weight:bold;font-size:15px;">3</td>
+              </tr></table>
+            </td>
+            <td valign="top" style="padding-bottom:6px;font-size:15px;line-height:1.55;color:#1a1a1a;">
+              <strong>Enjoy your free lesson.</strong> A relaxed 1-to-1 online session with no pressure.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <!-- button -->
+    <tr>
+      <td align="center" style="padding:24px 28px 8px 28px;">
+        <a href="{{ site_url }}" style="display:inline-block;background:#EE5A20;color:#ffffff;font-size:16px;font-weight:bold;text-decoration:none;padding:14px 30px;border:2px solid #000000;border-radius:30px;">
+          Visit Lumio
+        </a>
+      </td>
+    </tr>
+
+    <!-- help -->
+    <tr>
+      <td style="padding:24px 28px 30px 28px;">
+        <p style="margin:0;font-size:14px;line-height:1.6;color:#555555;">
+          Need to change something? Write to
+          <a href="mailto:hello@lumio.edu" style="color:#EE5A20;font-weight:bold;">hello@lumio.edu</a>
+          and mention your reference <strong>{{ booking.reference_code }}</strong>.
+        </p>
+      </td>
+    </tr>
+
+    <!-- footer -->
+    <tr>
+      <td align="center" style="background:#000000;color:#ffffff;padding:16px 28px;font-size:12px;">
+        Lumio Tutoring · 1-to-1 online lessons
+      </td>
+    </tr>
+
+  </table>
+
+</td>
+</tr>
+</table>
+
+</body>
+</html>

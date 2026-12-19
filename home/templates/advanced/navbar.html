@@ -1,0 +1,318 @@
+<style>
+/* ===== SHARED NAVBAR (Home Default Theme) ===== */
+#nav{
+  position:fixed;z-index:90;top:1.4rem;left:3vw;width:calc(100% - 6vw);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:.7rem 1.4rem;
+  background:rgba(255,255,255,0);
+  border:2px solid transparent;border-radius:2rem;
+  backdrop-filter:blur(0);
+  transition:all .6s cubic-bezier(.16,1,.3,1);
+  animation:navIn 1s .9s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes navIn{from{translate:0 -140px;opacity:0}}
+#nav.docked{
+  top:.8rem;left:50%;width:min(920px,94vw);transform:translateX(-50%);
+  padding:.5rem .6rem .5rem 1.1rem;
+  background:rgba(255,255,255,.88);
+  border-color:#000;border-radius:999px;
+  backdrop-filter:blur(18px);
+  box-shadow:6px 6px 0 var(--p,#CFA8F0);
+}
+#nav .brand{
+  display:flex;align-items:center;gap:10px;
+  font:400 22px 'Young Serif',Georgia,serif;color:#000;white-space:nowrap;
+}
+#nav .brand i{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--p,#CFA8F0);border:2px solid #000;
+  display:grid;place-items:center;font-style:normal;font-size:18px;color:#000;
+}
+#nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+#nav ul a{
+  display:block;padding:8px 15px;border-radius:999px;
+  font-weight:500;font-size:15px;color:#000;white-space:nowrap;
+  transition:background .25s,color .25s;
+}
+#nav ul li:nth-child(3n+1) a:hover,#nav ul li:nth-child(3n+1) a.on{background:var(--p,#CFA8F0)}
+#nav ul li:nth-child(3n+2) a:hover,#nav ul li:nth-child(3n+2) a.on{background:var(--g,#6EC6A8)}
+#nav ul li:nth-child(3n) a:hover,#nav ul li:nth-child(3n) a.on{background:var(--o,#EE5A20)}
+#nav .nav-cta{
+  padding:9px 20px;background:var(--g,#6EC6A8);
+  border:2px solid #000;border-radius:999px;
+  font:500 15px 'Inter',sans-serif;color:#000;white-space:nowrap;
+  transition:background .2s,color .2s,transform .2s;
+}
+#nav .nav-cta:hover{background:#000;color:#fff;transform:translateY(-2px)}
+
+/* Mobile Dynamic Island Nav */
+#island{display:none}
+@media(max-width:860px){
+  #nav{display:none}
+  #island{
+    display:block;position:fixed;z-index:110;top:var(--it,10px);left:50%;translate:-50% 0;
+    width:calc(var(--iw,126px) + 84px);height:var(--ih,37px);
+    background:#000;color:#fff;border-radius:28px;overflow:hidden;
+    transition:width .6s cubic-bezier(.34,1.45,.4,1),height .6s cubic-bezier(.34,1.3,.4,1),border-radius .4s,transform .25s cubic-bezier(.34,1.5,.4,1);
+    animation:isl 1s .9s cubic-bezier(.34,1.5,.4,1) both;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  }
+  #island.pressing{transform:scale(1.06)}
+  @keyframes isl{from{scale:.4;opacity:0}}
+  #island.open{width:min(92vw,390px);border-radius:34px}
+  .isl-row{
+    height:var(--ih,37px);display:flex;align-items:center;justify-content:space-between;
+    padding:0 3px;transition:padding .4s;touch-action:manipulation;
+  }
+  .isl-row a{-webkit-touch-callout:none;-webkit-user-drag:none}
+  #island.open .isl-row{padding:0 6px}
+  .isl-logo,#islBtn{width:31px;height:31px;border-radius:50%;border:0;display:grid;place-items:center;color:#000;cursor:pointer}
+  .isl-logo{background:var(--p,#CFA8F0);font:400 17px 'Young Serif',serif}
+  #islBtn{background:var(--o,#EE5A20);display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center}
+  #islBtn i{display:block;width:14px;height:2px;background:#000;border-radius:2px;transition:transform .35s}
+  #island.open #islBtn i:first-child{transform:translateY(3px) rotate(45deg)}
+  #island.open #islBtn i:last-child{transform:translateY(-3px) rotate(-45deg)}
+  .isl-mid{font-size:12px;font-weight:500;color:#fff}
+  .isl-mid.pop2{animation:pp .45s cubic-bezier(.34,1.6,.4,1)}
+  @keyframes pp{from{scale:.5;opacity:0}}
+  body.has-island .isl-mid,#island.open .isl-mid{visibility:hidden}
+  .isl-menu{
+    visibility:hidden;padding:12px 14px 16px;
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;
+    transition:visibility 0s .4s;
+  }
+  #island.open .isl-menu{visibility:visible;transition-delay:0s}
+  .isl-menu a{
+    display:block;padding:16px;border-radius:22px;color:#000;
+    font:400 19px 'Young Serif',serif;
+    opacity:0;transform:translateY(10px) scale(.92);
+    transition:opacity .3s,transform .4s cubic-bezier(.34,1.5,.4,1);
+  }
+  #island.open .isl-menu a{opacity:1;transform:none}
+  .isl-menu a:nth-child(2){transition-delay:.05s}
+  .isl-menu a:nth-child(3){transition-delay:.1s}
+  .isl-menu a:nth-child(4){transition-delay:.15s}
+  .isl-menu a:nth-child(5){transition-delay:.2s}
+  .isl-menu a:nth-child(6){transition-delay:.25s}
+  .isl-menu .t1{background:var(--p,#CFA8F0)}
+  .isl-menu .t2{background:var(--g,#6EC6A8)}
+  .isl-menu .t3{background:var(--o,#EE5A20)}
+  .isl-menu .go{
+    grid-column:1/3;background:#fff;text-align:center;
+    font:600 16px 'Inter',sans-serif;border-radius:999px;
+  }
+}
+</style>
+
+<!-- Desktop Navigation -->
+<nav id="nav" aria-label="Primary Navigation">
+  <a class="brand" href="{% url 'home' %}"><i>L</i>Lumio</a>
+  <ul>
+    <li><a href="{% url 'how' %}">How it works</a></li>
+    <li><a href="{% url 'tutors' %}" >Tutors</a></li>
+    <li><a href="{% url 'why' %}">Why Lumio</a></li>
+    <li><a href="{% url 'quran' %}" class="{% if request.resolver_match.url_name == 'quran' %}on{% endif %}">Quran</a></li>
+    <li><a href="{% url 'contact' %}">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="{% url 'book_free_lesson' %}">Book free lesson</a>
+</nav>
+
+<!-- Mobile Dynamic Island Navigation -->
+<div id="island">
+  <div class="isl-row">
+    <a class="isl-logo" href="{% url 'home' %}" aria-label="Lumio home">L</a>
+    <span class="isl-mid" id="islLabel">
+  {% with page=request.resolver_match.url_name %}
+  {% if page == 'home' %}Home
+  {% elif page == 'how' %}How it works
+  {% elif page == 'tutors' %}Tutors
+  {% elif page == 'why' %}Why Lumio
+  {% elif page == 'quran' %}Quran
+  {% elif page == 'contact' %}Contact
+  {% elif page == 'book_free_lesson' %}Book a lesson
+  {% else %}Home
+  {% endif %}
+  {% endwith %}
+</span>
+    <button id="islBtn" aria-label="Open menu" aria-expanded="false" aria-controls="islMenu"><i></i><i></i></button>
+  </div>
+  <div class="isl-menu" id="islMenu">
+    <a class="t1" href="{% url 'how' %}">How it works</a>
+    <a class="t2" href="{% url 'tutors' %}">Tutors</a>
+    <a class="t3" href="{% url 'why' %}">Why Lumio</a>
+    <a class="t1" href="{% url 'quran' %}">Quran</a>
+    <a class="t2" href="{% url 'contact' %}" style="grid-column:1/3;text-align:center">Contact</a>
+    <a class="go" href="{% url 'book_free_lesson' %}">Book a free lesson</a>
+  </div>
+</div>
+
+<script>
+(function initSharedNav() {
+  // Detect OS top safe area for Dynamic Island sizing
+  var probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;top:0;left:0;padding-top:env(safe-area-inset-top);visibility:hidden';
+  document.body.appendChild(probe);
+  var inset = parseFloat(getComputedStyle(probe).paddingTop) || 0;
+  document.body.removeChild(probe);
+
+  var root = document.documentElement;
+  if (inset >= 58) {
+    document.body.classList.add('has-island');
+    root.style.setProperty('--iw', '126px');
+    root.style.setProperty('--ih', '37px');
+    root.style.setProperty('--it', inset >= 62 ? '14px' : '11px');
+  } else {
+    root.style.setProperty('--it', (inset + 10) + 'px');
+  }
+
+  // Mobile Island open/close
+  var island = document.getElementById('island');
+  var islRow = island.querySelector('.isl-row');
+  var islBtn = document.getElementById('islBtn');
+  var islMenu = document.getElementById('islMenu');
+  var islLabel = document.getElementById('islLabel');
+
+  function setIsland(open) {
+    island.classList.toggle('open', open);
+    islBtn.setAttribute('aria-expanded', open);
+    island.style.height = open ? (37 + islMenu.scrollHeight) + 'px' : '';
+  }
+
+  islBtn.addEventListener('click', function () {
+    setIsland(!island.classList.contains('open'));
+  });
+
+  // Dynamic Island long-press anywhere on the pill to open
+  var holdTimer = null;
+  var didLongPress = false;
+  var startX = 0;
+  var startY = 0;
+  var HOLD_MS = 380;
+
+  function cancelHold() {
+    if (holdTimer) {
+      clearTimeout(holdTimer);
+      holdTimer = null;
+    }
+    island.classList.remove('pressing');
+  }
+
+  islRow.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (island.classList.contains('open')) return;
+
+    didLongPress = false;
+    startX = e.clientX;
+    startY = e.clientY;
+    island.classList.add('pressing');
+
+    holdTimer = setTimeout(function () {
+      holdTimer = null;
+      didLongPress = true;
+      island.classList.remove('pressing');
+      setIsland(true);
+      if (navigator.vibrate) navigator.vibrate(15);
+    }, HOLD_MS);
+  });
+
+  islRow.addEventListener('pointermove', function (e) {
+    if (!holdTimer) return;
+    if (Math.hypot(e.clientX - startX, e.clientY - startY) > 10) {
+      cancelHold();
+    }
+  });
+
+  function endHold() {
+    cancelHold();
+    if (didLongPress) {
+      setTimeout(function () { didLongPress = false; }, 100);
+    }
+  }
+
+  window.addEventListener('pointerup', endHold);
+  window.addEventListener('pointercancel', endHold);
+  islRow.addEventListener('pointerleave', cancelHold);
+
+  // Prevent trailing tap action (Home link or menu toggle) after a long-press
+  islRow.addEventListener('click', function (e) {
+    if (didLongPress) {
+      e.preventDefault();
+      e.stopPropagation();
+      didLongPress = false;
+    }
+  }, true);
+
+  // Block native mobile link preview / context menu while holding the pill
+  islRow.addEventListener('contextmenu', function (e) {
+    e.preventDefault();
+  });
+
+  islMenu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      setIsland(false);
+    });
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!island.contains(e.target)) setIsland(false);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') setIsland(false);
+  });
+
+  // Desktop nav docks after scrolling
+  var nav = document.getElementById('nav');
+  function checkDock() {
+    nav.classList.toggle('docked', window.scrollY > 40);
+  }
+  window.addEventListener('scroll', checkDock, { passive: true });
+  checkDock();
+
+  // Scroll-spy for both Home and Quran sections
+  var sectionLabels = {
+    hero: document.body.classList.contains('quran-theme') ? 'Quran' : 'Home',
+    showcase: 'Overview',
+    subjects: 'Subjects',
+    how: 'How it works',
+    tutors: 'Tutors',
+    why: 'Why Lumio',
+    stories: 'Stories',
+    recitation: 'Recitation',
+    path: 'Path',
+    scholars: 'Scholars',
+    sciences: 'Sciences',
+    book: 'Book',
+    faq: 'FAQ',
+    contact: 'Contact'
+  };
+
+  var isQuranPage = document.body.classList.contains('quran-theme');
+  var sectionNavLinks = document.querySelectorAll('#nav ul a[data-section]');
+
+  var spy = new IntersectionObserver(function (items) {
+    items.forEach(function (item) {
+      if (!item.isIntersecting) return;
+      var id = item.target.id;
+
+      if (!isQuranPage) {
+        sectionNavLinks.forEach(function (a) {
+          a.classList.toggle('on', a.dataset.section === id);
+        });
+      }
+
+      if (sectionLabels[id] && islLabel.textContent !== sectionLabels[id]) {
+        islLabel.textContent = sectionLabels[id];
+        islLabel.classList.remove('pop2');
+        islLabel.offsetWidth;
+        islLabel.classList.add('pop2');
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+
+  Object.keys(sectionLabels).forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) spy.observe(el);
+  });
+})();
+</script>

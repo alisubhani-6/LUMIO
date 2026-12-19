@@ -1,0 +1,216 @@
+<style>
+/* ===== LUMIO FUTURISTIC FLOATING CHATBOT ===== */
+.lm-chat-fab{
+  position:fixed;right:24px;bottom:24px;z-index:180;
+  width:62px;height:62px;border-radius:50%;
+  background:#0c0c0e;color:#fff;border:2px solid #fff;
+  display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 12px 30px rgba(0,0,0,.35), 0 0 0 0 rgba(207,168,240,.65);
+  animation:lmPulse 2.6s infinite;
+  transition:transform .25s,background .25s;
+}
+.lm-chat-fab:hover{transform:scale(1.07);background:#17171c}
+.lm-chat-fab svg{width:26px;height:26px;transition:transform .25s}
+.lm-chat-fab.open svg{transform:rotate(90deg)}
+@keyframes lmPulse{
+  0%{box-shadow:0 12px 30px rgba(0,0,0,.35),0 0 0 0 rgba(207,168,240,.6)}
+  70%{box-shadow:0 12px 30px rgba(0,0,0,.35),0 0 0 14px rgba(207,168,240,0)}
+  100%{box-shadow:0 12px 30px rgba(0,0,0,.35),0 0 0 0 rgba(207,168,240,0)}
+}
+
+.lm-chat-panel{
+  position:fixed;right:24px;bottom:98px;z-index:180;
+  width:min(370px, calc(100vw - 32px));
+  height:min(510px, calc(100vh - 130px));
+  background:rgba(12,12,14,.94);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  color:#f5f5f7;
+  border:1.5px solid rgba(255,255,255,.18);
+  border-radius:28px;
+  box-shadow:0 24px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(207,168,240,.25);
+  display:flex;flex-direction:column;overflow:hidden;
+  opacity:0;transform:translateY(18px) scale(.96);pointer-events:none;
+  transition:opacity .25s ease,transform .28s cubic-bezier(.2,.9,.2,1);
+}
+.lm-chat-panel.open{opacity:1;transform:none;pointer-events:auto}
+
+.lm-chat-head{
+  padding:16px 18px;
+  background:linear-gradient(135deg, rgba(207,168,240,.22), rgba(110,198,168,.16));
+  border-bottom:1px solid rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.lm-chat-id{display:flex;align-items:center;gap:10px}
+.lm-chat-orb{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg, var(--p,#CFA8F0), var(--g,#6EC6A8));
+  color:#000;font:400 18px 'Young Serif',serif;
+  display:grid;place-items:center;border:1.5px solid #fff;
+}
+.lm-chat-id strong{display:block;font:400 17px 'Young Serif',serif;line-height:1.1}
+.lm-chat-id small{display:flex;align-items:center;gap:6px;font-size:12px;color:#b9bcc6}
+.lm-chat-id small i{width:7px;height:7px;border-radius:50%;background:var(--g,#6EC6A8)}
+.lm-chat-close{
+  background:rgba(255,255,255,.1);border:0;color:#fff;
+  width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:18px;
+  display:grid;place-items:center;transition:background .2s;
+}
+.lm-chat-close:hover{background:rgba(255,255,255,.22)}
+
+.lm-chat-body{
+  flex:1;overflow-y:auto;padding:16px;
+  display:flex;flex-direction:column;gap:12px;
+  scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent;
+}
+.lm-msg{
+  max-width:85%;padding:11px 14px;font-size:14px;line-height:1.5;
+  border-radius:18px;word-wrap:break-word;
+}
+.lm-msg.bot{
+  align-self:flex-start;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);border-bottom-left-radius:6px;
+}
+.lm-msg.user{
+  align-self:flex-end;background:var(--p,#CFA8F0);color:#000;
+  font-weight:500;border-bottom-right-radius:6px;
+}
+.lm-msg a{color:var(--g,#6EC6A8);text-decoration:underline;font-weight:600}
+
+.lm-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.lm-chips button{
+  background:rgba(255,255,255,.07);color:#e4e5eb;
+  border:1px solid rgba(255,255,255,.18);border-radius:999px;
+  padding:6px 12px;font-size:12px;cursor:pointer;transition:background .2s,color .2s;
+}
+.lm-chips button:hover{background:var(--g,#6EC6A8);color:#000;border-color:var(--g,#6EC6A8)}
+
+.lm-chat-form{
+  padding:12px 14px;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.35);
+}
+.lm-chat-form input{
+  flex:1;background:rgba(255,255,255,.09);color:#fff;
+  border:1px solid rgba(255,255,255,.18);border-radius:999px;
+  padding:10px 15px;font-size:14px;
+}
+.lm-chat-form input::placeholder{color:#9ca0ad}
+.lm-chat-form input:focus{outline:none;border-color:var(--p,#CFA8F0);box-shadow:none}
+.lm-chat-send{
+  width:40px;height:40px;border-radius:50%;border:0;flex:none;
+  background:var(--o,#EE5A20);color:#fff;cursor:pointer;
+  display:grid;place-items:center;transition:transform .2s,background .2s;
+}
+.lm-chat-send:hover{transform:scale(1.06);background:var(--g,#6EC6A8);color:#000}
+</style>
+
+<button class="lm-chat-fab" id="lmChatFab" aria-label="Open Lumio AI Assistant">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3z"/>
+    <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/>
+  </svg>
+</button>
+
+<div class="lm-chat-panel" id="lmChatPanel" role="dialog" aria-label="Lumio AI Assistant">
+  <div class="lm-chat-head">
+    <div class="lm-chat-id">
+      <div class="lm-chat-orb">L</div>
+      <div>
+        <strong>Lumio AI</strong>
+        <small><i></i>Online · Ask anything</small>
+      </div>
+    </div>
+    <button class="lm-chat-close" id="lmChatClose" aria-label="Close chat">×</button>
+  </div>
+
+  <div class="lm-chat-body" id="lmChatBody">
+    <div class="lm-msg bot">Hi! I'm Lumio AI. Ask me about 1-to-1 tutoring, Quran Academy, booking a free lesson, or teaching with us.</div>
+  </div>
+
+  <div class="lm-chips" id="lmChips">
+    <button type="button" data-q="How do I book a free trial lesson?">Free trial</button>
+    <button type="button" data-q="Tell me about Quran Academy">Quran Academy</button>
+    <button type="button" data-q="How can I become a tutor at Lumio?">Become a tutor</button>
+  </div>
+
+  <form class="lm-chat-form" id="lmChatForm">
+    <input type="text" id="lmChatInput" placeholder="Ask a question..." autocomplete="off" required>
+    <button class="lm-chat-send" type="submit" aria-label="Send message">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </form>
+</div>
+
+<script>
+(function () {
+  var fab = document.getElementById('lmChatFab');
+  var panel = document.getElementById('lmChatPanel');
+  var closeBtn = document.getElementById('lmChatClose');
+  var form = document.getElementById('lmChatForm');
+  var input = document.getElementById('lmChatInput');
+  var body = document.getElementById('lmChatBody');
+  var chips = document.getElementById('lmChips');
+  var history = [];
+
+  function getCookie(name) {
+    var m = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
+    return m ? m.pop() : '';
+  }
+
+  function toggleChat(force) {
+    var open = typeof force === 'boolean' ? force : !panel.classList.contains('open');
+    panel.classList.toggle('open', open);
+    fab.classList.toggle('open', open);
+    if (open) setTimeout(function () { input.focus(); }, 180);
+  }
+
+  fab.addEventListener('click', function () { toggleChat(); });
+  closeBtn.addEventListener('click', function () { toggleChat(false); });
+
+  function addMsg(text, who) {
+    var div = document.createElement('div');
+    div.className = 'lm-msg ' + who;
+    // Turn site paths like /book-free-lesson/ into clickable links
+    var safe = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    safe = safe.replace(/(\/[a-z0-9\-\/]+\/)/gi, '<a href="$1">$1</a>');
+    div.innerHTML = safe;
+    body.appendChild(div);
+    body.scrollTop = body.scrollHeight;
+    return div;
+  }
+
+  async function sendQuestion(q) {
+    if (!q.trim()) return;
+    addMsg(q, 'user');
+    input.value = '';
+    var typing = addMsg('Thinking...', 'bot');
+
+    try {
+      var res = await fetch("{% url 'chatbot_api' %}", {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': getCookie('csrftoken')
+        },
+        body: JSON.stringify({ message: q, history: history })
+      });
+      var data = await res.json();
+      var reply = data.reply || 'Sorry, please try again.';
+      typing.remove();
+      addMsg(reply, 'bot');
+      history.push({ role: 'user', text: q }, { role: 'model', text: reply });
+    } catch (e) {
+      typing.textContent = 'Connection error. Please try again.';
+    }
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    sendQuestion(input.value);
+  });
+
+  chips.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-q]');
+    if (btn) sendQuestion(btn.getAttribute('data-q'));
+  });
+})();
+</script>

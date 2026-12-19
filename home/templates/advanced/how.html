@@ -1,0 +1,1221 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#ffffff">
+<title>Lumio – How it works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p:#CFA8F0;
+  --o:#EE5A20;
+  --g:#6EC6A8;
+  --it:10px;
+  --iw:126px;
+  --ih:37px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{font-family:'Inter',system-ui,sans-serif;background:#fff;color:#000;line-height:1.5;overflow-x:hidden;overflow-x:clip}
+h1,h2,h3,.serif{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.06}
+a{color:inherit;text-decoration:none}
+section{padding:84px 6vw;max-width:1280px;margin:auto}
+h2{font-size:clamp(34px,4.8vw,60px);margin-bottom:16px}
+.center{text-align:center}
+.sub{max-width:56ch;font-size:18px;margin-bottom:36px;color:#1a1a1a}
+.center .sub{margin-left:auto;margin-right:auto}
+:focus-visible{outline:3px solid #000;outline-offset:3px}
+
+/* Lumio signature shapes & buttons */
+.cut{border-radius:30px;clip-path:polygon(0 0,calc(100% - 56px) 0,100% 56px,100% 100%,0 100%)}
+.cut2{border-radius:30px;clip-path:polygon(0 0,calc(100% - 44px) 0,100% 44px,100% 100%,44px 100%,0 calc(100% - 44px))}
+.bp{background:var(--p)}.bo{background:var(--o)}.bg{background:var(--g)}.bw{background:#fff}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:2px solid #000;border-radius:999px;padding:12px 26px;font:500 16px 'Inter',sans-serif;background:transparent;color:#000;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.pill:hover{background:#000;color:#fff;transform:translateY(-2px)}
+.pill.dark{background:#000;color:#fff}
+.pill.dark:hover{background:var(--o);color:#000}
+.pill.wa{background:#25D366;color:#000}
+.pill.wa:hover{background:#000;color:#fff}
+.circ{width:52px;height:52px;border-radius:50%;border:2px solid #000;background:#fff;display:grid;place-items:center;cursor:pointer;font-size:20px;flex:none;transition:transform .25s,background .2s;color:#000}
+.circ:hover{transform:scale(1.1);background:var(--p)}
+.step-tag{display:inline-flex;align-items:center;gap:10px;border:2px solid #000;border-radius:999px;padding:6px 16px;font-weight:600;font-size:13px;letter-spacing:.03em;text-transform:uppercase;background:#fff;margin-bottom:18px}
+.step-tag b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid #000;font:400 13px 'Young Serif',serif;background:var(--p)}
+input,select{padding:12px 18px;border-radius:999px;border:2px solid #000;font:inherit;background:#fff;color:#000}
+input:focus,select:focus{outline:3px solid var(--p)}
+
+/* =========================================================
+   OPENING ANIMATION: Split-Gate + Drawing Journey Path
+   ========================================================= */
+#loader{position:fixed;inset:0;z-index:200;pointer-events:all}
+.gate{position:absolute;top:0;bottom:0;width:50.5%;transition:transform 1.05s cubic-bezier(.76,0,.24,1)}
+.gate-l{left:0;background:var(--p);border-right:2px solid #000}
+.gate-r{right:0;background:var(--g);border-left:2px solid #000}
+#loader.done .gate-l{transform:translateX(-102%)}
+#loader.done .gate-r{transform:translateX(102%)}
+.lcard{position:absolute;left:50%;top:50%;translate:-50% -50%;background:#fff;border:2px solid #000;border-radius:36px;padding:30px 36px;width:min(90vw,420px);text-align:center;transition:opacity .45s,transform .45s;box-shadow:8px 8px 0 #000}
+#loader.done .lcard{opacity:0;transform:scale(.88) translateY(-16px)}
+.lcard .ltitle{font:400 32px 'Young Serif',serif;margin-bottom:6px}
+.lcard .lsub{font-size:14px;font-weight:500;margin-bottom:18px;min-height:22px}
+.lpath-svg{width:100%;height:70px;overflow:visible}
+#lPathDraw{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset .18s linear}
+.ldot{transition:fill .25s,r .25s}
+.ldot.on{fill:var(--o)}
+
+/* =========================================================
+   ARTISTIC HERO SECTION
+   ========================================================= */
+#hero{position:relative;isolation:isolate;overflow:hidden;padding:124px 6vw 68px;max-width:1280px;margin:auto;min-height:94vh;display:grid;grid-template-columns:1.05fr 1.05fr;gap:46px;align-items:center}
+.blob{position:absolute;border-radius:50%;z-index:-1;pointer-events:none;animation:drift 13s ease-in-out infinite alternate}
+.blob-1{width:38vw;height:38vw;left:-14vw;top:6%;background:var(--p);opacity:.32}
+.blob-2{width:30vw;height:30vw;right:-10vw;bottom:4%;background:var(--g);opacity:.34;animation-delay:-5s}
+@keyframes drift{to{transform:translate(32px,24px) scale(1.07)}}
+
+.pop{opacity:0;transform:translateY(42px) scale(.97);transition:opacity .8s,transform .9s cubic-bezier(.2,.9,.2,1);transition-delay:var(--d,0s)}
+body.ready .pop,.pop.show{opacity:1;transform:none}
+
+.eyebrow{display:inline-flex;align-items:center;gap:10px;border:2px solid #000;border-radius:999px;padding:6px 16px;font-weight:500;font-size:14px;margin-bottom:22px;background:#fff}
+.eyebrow i{width:10px;height:10px;border-radius:50%;background:var(--o);border:2px solid #000;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.45)}}
+
+.h-left h1{font-size:clamp(42px,5.6vw,78px);margin-bottom:22px}
+.h-left h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--g) 58%);padding:0 4px}
+.h-left p{font-size:18px;max-width:45ch;margin-bottom:30px;color:#1a1a1a}
+.h-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+.h-meta{display:flex;gap:28px;flex-wrap:wrap;border-top:2px solid #000;padding-top:20px}
+.h-meta strong{display:block;font:400 28px 'Young Serif',serif}
+.h-meta span{font-size:14px}
+
+/* Artistic Interactive Constellation Map */
+.art-stage{position:relative;border:2px solid #000;border-radius:36px;background:#faf5fd;padding:26px;box-shadow:10px 10px 0 #000;overflow:hidden}
+.art-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:14px;font-weight:600}
+.art-head span{background:#fff;border:2px solid #000;border-radius:999px;padding:4px 12px}
+.map-wrap{position:relative;height:320px;margin-bottom:18px}
+.map-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.map-path-bg{fill:none;stroke:#000;stroke-width:2.5;stroke-dasharray:7 7;opacity:.3}
+.map-path-active{fill:none;stroke:var(--o);stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset .55s cubic-bezier(.2,.9,.2,1)}
+
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;padding:8px 14px;border:2px solid #000;border-radius:999px;background:#fff;font:600 13px 'Inter',sans-serif;cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s;white-space:nowrap;color:#000}
+.node i{font-style:normal;font-size:16px}
+.node:hover{transform:translate(-50%,-56%) scale(1.06);box-shadow:4px 4px 0 #000}
+.node[aria-pressed="true"]{background:#000;color:#fff;transform:translate(-50%,-56%) scale(1.08);box-shadow:4px 4px 0 var(--o);z-index:4}
+.node.n1{left:18%;top:18%;background:var(--g)}
+.node.n2{left:76%;top:16%;background:var(--p)}
+.node.n3{left:24%;top:50%;background:var(--o)}
+.node.n4{left:78%;top:50%;background:var(--g)}
+.node.n5{left:22%;top:82%;background:var(--p)}
+.node.n6{left:76%;top:82%;background:var(--o)}
+.node[aria-pressed="true"].n1,.node[aria-pressed="true"].n2,.node[aria-pressed="true"].n3,.node[aria-pressed="true"].n4,.node[aria-pressed="true"].n5,.node[aria-pressed="true"].n6{background:#000;color:#fff}
+
+.art-preview{background:#fff;border:2px solid #000;border-radius:24px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;animation:fd .35s}
+.art-preview strong{font:400 22px 'Young Serif',serif;display:block;margin-bottom:4px}
+.art-preview p{font-size:14px;color:#222}
+@keyframes fd{from{opacity:0;transform:translateY(10px)}}
+
+/* =========================================================
+   STICKY 6-STEP JOURNEY RAIL
+   ========================================================= */
+.rail-wrap{position:sticky;top:68px;z-index:35;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-top:2px solid #000;border-bottom:2px solid #000;padding:12px 4vw}
+.rail-in{max-width:1280px;margin:auto;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;justify-content:center}
+.rail-in::-webkit-scrollbar{display:none}
+.rpill{flex:none;display:inline-flex;align-items:center;gap:8px;border:2px solid #000;border-radius:999px;padding:7px 16px;font:500 14px 'Inter',sans-serif;background:#fff;color:#000;transition:background .2s,color .2s,transform .2s}
+.rpill b{font:400 13px 'Young Serif',serif;width:22px;height:22px;border-radius:50%;border:1.5px solid #000;display:grid;place-items:center;background:var(--p)}
+.rpill:hover{transform:translateY(-2px)}
+.rpill.active{background:#000;color:#fff}
+.rpill.active b{background:var(--o);color:#000;border-color:#fff}
+
+/* =========================================================
+   STEP 1: WHATSAPP INTERACTIVE COMPOSER
+   ========================================================= */
+.wa-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:42px;align-items:center}
+.wa-perks{display:grid;gap:14px;margin:24px 0 30px}
+.wa-perk{display:flex;gap:14px;align-items:flex-start;border:2px solid #000;border-radius:22px;padding:16px 18px;background:#fff}
+.wa-perk span{width:40px;height:40px;border-radius:50%;border:2px solid #000;display:grid;place-items:center;flex:none;font-size:18px;background:var(--g)}
+.wa-box{padding:30px;border:2px solid #000}
+.wa-header{display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:14px;margin-bottom:18px}
+.wa-av{width:46px;height:46px;border-radius:50%;border:2px solid #000;background:#fff;display:grid;place-items:center;font:400 22px 'Young Serif',serif}
+.wa-status{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+.wa-status i{width:8px;height:8px;border-radius:50%;background:#0a8a3a;display:inline-block}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.chip{border:2px solid #000;border-radius:999px;background:#fff;padding:7px 14px;font:500 14px 'Inter',sans-serif;cursor:pointer;color:#000;transition:transform .15s,background .15s}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed="true"]{background:#000;color:#fff}
+.wa-bubble{background:#fff;border:2px solid #000;border-radius:22px 22px 4px 22px;padding:16px 18px;margin-bottom:18px;font-size:15px;position:relative}
+.wa-bubble small{display:block;text-align:right;font-size:12px;opacity:.65;margin-top:6px}
+
+/* =========================================================
+   STEP 2: DOWNLOAD OUR APP (INTERACTIVE PHONE MOCKUP)
+   ========================================================= */
+.app-wrap{border:2px solid #000;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:.95fr 1.15fr;gap:44px;align-items:center}
+.phone{width:min(320px,100%);margin:auto;background:#fff;border:3px solid #000;border-radius:42px;padding:14px;box-shadow:10px 10px 0 #000}
+.phone-notch{width:96px;height:18px;background:#000;border-radius:99px;margin:0 auto 14px}
+.phone-screen{border:2px solid #000;border-radius:26px;background:#faf5fd;padding:18px;min-height:330px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.p-card{background:#fff;border:2px solid #000;border-radius:18px;padding:12px 14px;animation:fd .3s}
+.p-card strong{font:400 19px 'Young Serif',serif;display:block;margin-bottom:4px}
+.p-card small{font-size:13px;color:#333}
+.p-bar{height:10px;border:2px solid #000;border-radius:99px;overflow:hidden;margin-top:8px;background:#fff}
+.p-bar div{height:100%;background:var(--g)}
+.phone-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.phone-tabs button{border:2px solid #000;border-radius:999px;padding:8px 6px;font:600 12px 'Inter',sans-serif;background:#fff;cursor:pointer;color:#000}
+.phone-tabs button[aria-pressed="true"]{background:#000;color:#fff}
+
+.store-row{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.store-btn{display:inline-flex;align-items:center;gap:12px;border:2px solid #000;border-radius:18px;padding:12px 20px;background:#fff;color:#000;font-weight:600;transition:transform .2s,background .2s,color .2s}
+.store-btn:hover{background:#000;color:#fff;transform:translateY(-3px)}
+.store-btn small{display:block;font-size:11px;font-weight:500;opacity:.8}
+.qr-card{display:flex;align-items:center;gap:16px;background:#fff;border:2px solid #000;border-radius:22px;padding:14px 18px;max-width:360px}
+.qr-svg{width:64px;height:64px;flex:none;border:2px solid #000;border-radius:12px;padding:4px;background:#fff}
+
+/* =========================================================
+   STEP 3: SCHEDULE A FREE SESSION
+   ========================================================= */
+.sched-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:stretch}
+.sched-form{border:2px solid #000;border-radius:32px;padding:30px;background:#fff;display:grid;gap:18px}
+.sched-label{font-weight:600;font-size:14px;display:block;margin-bottom:8px}
+.slot-grid{display:flex;flex-wrap:wrap;gap:8px}
+.slot-btn{border:2px solid #000;border-radius:999px;padding:9px 16px;background:#fff;font:500 14px 'Inter',sans-serif;cursor:pointer;color:#000;transition:background .15s,transform .15s}
+.slot-btn:hover{transform:translateY(-2px)}
+.slot-btn[aria-pressed="true"]{background:var(--g)}
+.ticket{border:2px solid #000;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.ticket-rows{border-top:2px dashed #000;border-bottom:2px dashed #000;padding:16px 0;display:grid;gap:10px}
+.ticket-rows div{display:flex;justify-content:space-between;font-size:15px}
+.ticket-rows strong{font-weight:600}
+.t-msg{min-height:24px;font-weight:600;font-size:15px}
+.t-msg.ok{color:#0b5e3f}
+.t-msg.err{color:#9e1f0a}
+
+/* =========================================================
+   STEP 4: HAVE A FREE SESSION WITH YOUR TEACHER
+   ========================================================= */
+#step-session{max-width:none;background:#faf5fd;border-top:2px solid #000;border-bottom:2px solid #000}
+.sess-in{max-width:1280px;margin:auto}
+.timeline-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.t-step{border:2px solid #000;border-radius:24px;padding:18px;background:#fff;text-align:left;cursor:pointer;transition:transform .2s,background .2s;color:#000;font:inherit}
+.t-step:hover{transform:translateY(-4px)}
+.t-step small{display:block;font-weight:600;font-size:12px;margin-bottom:6px;text-transform:uppercase}
+.t-step strong{font:400 21px 'Young Serif',serif;display:block}
+.t-step[aria-pressed="true"]{background:var(--o);box-shadow:5px 5px 0 #000}
+
+.classroom{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:stretch}
+.board{border:2px solid #000;border-radius:30px;background:#fff;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.board-top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #000;padding-bottom:12px;font-size:14px;font-weight:600}
+.live-dot{display:inline-flex;align-items:center;gap:6px;background:var(--g);border:2px solid #000;border-radius:99px;padding:3px 12px}
+.board-canvas{border:2px dashed #000;border-radius:22px;padding:24px;background:#fdfbff;min-height:190px;display:grid;place-items:center;text-align:center;animation:fd .35s}
+.board-canvas h3{font-size:clamp(24px,3vw,34px);margin-bottom:10px}
+.board-canvas p{max-width:44ch}
+.view-toggle{display:inline-flex;border:2px solid #000;border-radius:999px;padding:4px;background:#fff;margin-bottom:16px}
+.view-toggle button{border:0;background:transparent;border-radius:999px;padding:8px 18px;font:500 14px 'Inter',sans-serif;cursor:pointer;color:#000}
+.view-toggle button[aria-pressed="true"]{background:#000;color:#fff}
+.sess-side{border:2px solid #000;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.sess-list{list-style:none;display:grid;gap:12px}
+.sess-list li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.sess-list b{width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid #000;display:grid;place-items:center;flex:none;font-size:13px}
+
+/* =========================================================
+   STEP 5: BUY HOURS (INTERACTIVE PACK CALCULATOR)
+   ========================================================= */
+.packs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:28px}
+.pack{border:2px solid #000;border-radius:28px;padding:24px;background:#fff;text-align:left;cursor:pointer;transition:transform .22s,box-shadow .22s,background .22s;position:relative;color:#000;font:inherit}
+.pack:hover{transform:translateY(-5px)}
+.pack[aria-pressed="true"]{background:var(--p);box-shadow:7px 7px 0 #000;transform:translateY(-5px)}
+.pack .badge-sm{position:absolute;top:-13px;right:18px;background:var(--o);border:2px solid #000;border-radius:99px;padding:3px 12px;font-size:12px;font-weight:600}
+.pack h3{font-size:32px;margin-bottom:6px}
+.pack .rate{font-size:15px;font-weight:600;margin-bottom:12px}
+.pack .total{border-top:2px solid #000;padding-top:12px;font-size:14px;display:flex;justify-content:space-between}
+
+.pack-summary{border:2px solid #000;padding:clamp(24px,4vw,40px);display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.pack-perks{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.pack-perks span{background:#fff;border:2px solid #000;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.pack-cta{background:#fff;border:2px solid #000;border-radius:26px;padding:24px;text-align:center}
+.pack-cta strong{font:400 44px 'Young Serif',serif;display:block;line-height:1}
+.pack-cta small{display:block;margin:6px 0 18px;font-weight:500}
+
+/* =========================================================
+   STEP 6: REGULAR SESSIONS & WEEKLY RHYTHM
+   ========================================================= */
+.week-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:26px}
+.day-card{border:2px solid #000;border-radius:26px;padding:20px;background:#fff;cursor:pointer;text-align:left;transition:transform .2s,background .2s;color:#000;font:inherit}
+.day-card:hover{transform:translateY(-4px)}
+.day-card[aria-pressed="true"]{background:var(--g);box-shadow:5px 5px 0 #000}
+.day-card small{font-weight:600;text-transform:uppercase;font-size:12px;display:block;margin-bottom:8px}
+.day-card strong{font:400 22px 'Young Serif',serif;display:block;margin-bottom:6px}
+.day-detail{border:2px solid #000;border-radius:30px;padding:28px 34px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;animation:fd .35s}
+.day-detail h3{font-size:clamp(26px,3vw,36px);margin-bottom:10px}
+.routine-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid #000;border-bottom:2px solid #000;padding:30px 0;margin-top:46px}
+.routine-stats div{text-align:center;border-right:2px solid #000;padding:0 12px}
+.routine-stats div:last-child{border:0}
+.routine-stats strong{font:400 clamp(30px,4vw,48px) 'Young Serif',serif;display:block}
+
+/* =========================================================
+   FAQ & FINAL CTA
+   ========================================================= */
+.faq{max-width:820px;margin:auto;border-bottom:2px solid #000}
+.faq button{width:100%;text-align:left;background:none;border:0;border-top:2px solid #000;padding:22px 0;font:400 22px 'Young Serif',serif;cursor:pointer;display:flex;justify-content:space-between;gap:16px;color:#000}
+.faq button::after{content:"+";font-size:30px;transition:transform .3s;flex:none}
+.faq button[aria-expanded="true"]::after{transform:rotate(45deg)}
+.faq .a{max-height:0;overflow:hidden;transition:max-height .4s}
+.faq .a p{padding-bottom:22px;max-width:62ch}
+
+.final-wrap{padding:20px 6vw 80px}
+.final-cta{max-width:1180px;margin:auto;border:2px solid #000;padding:clamp(34px,5vw,66px);display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+.final-cta h2{font-size:clamp(36px,5vw,64px);margin-bottom:14px}
+.final-cta p{font-size:18px;max-width:46ch;margin-bottom:26px}
+.final-actions{display:flex;flex-wrap:wrap;gap:12px}
+.final-badge{background:#fff;border:2px solid #000;border-radius:30px;padding:28px;text-align:center;box-shadow:8px 8px 0 #000}
+.final-badge strong{font:400 44px 'Young Serif',serif;display:block;margin-bottom:6px}
+
+/* Keep grid children from forcing their columns wider than the viewport. */
+#hero>*,.wa-grid>*,.app-wrap>*,.sched-grid>*,.classroom>*,.pack-summary>*,.day-detail>*,.final-cta>*,
+.timeline-tabs>*,.packs>*,.week-grid>*{min-width:0}
+.contact-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.contact-fields input{width:100%;min-width:0}
+.board-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;font-weight:500}
+.board-foot>span:first-child{min-width:0}
+.board-foot>span:last-child{flex:none}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media(max-width:960px){
+  html{scroll-padding-top:calc(var(--it) + var(--ih) + 74px)}
+  #hero{grid-template-columns:1fr;min-height:auto;padding-top:calc(var(--it) + var(--ih) + 46px)}
+  .wa-grid,.app-wrap,.sched-grid,.classroom,.pack-summary,.day-detail,.final-cta{grid-template-columns:1fr}
+  .timeline-tabs,.packs{grid-template-columns:1fr 1fr}
+  .week-grid{grid-template-columns:1fr 1fr}
+  .routine-stats{grid-template-columns:1fr 1fr;row-gap:22px}
+  .routine-stats div:nth-child(2){border:0}
+  .rail-wrap{
+    top:calc(var(--it) + var(--ih) + 10px);
+    padding:9px 0;
+    -webkit-backdrop-filter:blur(10px);
+  }
+  .rail-in{
+    justify-content:flex-start;
+    padding:2px 4vw;
+    scroll-padding-inline:4vw;
+    -webkit-overflow-scrolling:touch;
+  }
+  .rpill{padding:6px 13px;font-size:13px;gap:6px}
+  .rpill b{width:20px;height:20px;font-size:12px}
+}
+@media(max-width:560px){
+  section{padding:60px 6vw}
+  .timeline-tabs,.packs,.week-grid{grid-template-columns:1fr}
+  .map-wrap{height:290px}
+  .node{padding:6px 10px;font-size:12px}
+  .art-preview{flex-direction:column;align-items:flex-start}
+  .contact-fields{grid-template-columns:1fr}
+  .sched-form,.board,.sess-side{padding:22px}
+  .board-foot{align-items:flex-start;flex-direction:column}
+  .routine-stats{padding:22px 0}
+  .routine-stats div{padding:0 6px}
+  .routine-stats span{font-size:13px}
+  .final-wrap{padding:16px 6vw 60px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .pop{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- OPENING ANIMATION -->
+<div id="loader" aria-hidden="true">
+  <div class="gate gate-l"></div>
+  <div class="gate gate-r"></div>
+  <div class="lcard">
+    <div class="ltitle">How Lumio works</div>
+    <div class="lsub" id="lStepText">Step 1: Say hello on WhatsApp</div>
+    <svg class="lpath-svg" viewBox="0 0 360 70">
+      <path d="M 20 35 Q 80 5, 140 35 T 260 35 T 340 35" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="5 5" opacity=".25"/>
+      <path id="lPathDraw" d="M 20 35 Q 80 5, 140 35 T 260 35 T 340 35" fill="none" stroke="#EE5A20" stroke-width="4" stroke-linecap="round"/>
+      <circle class="ldot" cx="20" cy="35" r="7" fill="#fff" stroke="#000" stroke-width="2"/>
+      <circle class="ldot" cx="84" cy="22" r="7" fill="#fff" stroke="#000" stroke-width="2"/>
+      <circle class="ldot" cx="148" cy="38" r="7" fill="#fff" stroke="#000" stroke-width="2"/>
+      <circle class="ldot" cx="212" cy="48" r="7" fill="#fff" stroke="#000" stroke-width="2"/>
+      <circle class="ldot" cx="276" cy="24" r="7" fill="#fff" stroke="#000" stroke-width="2"/>
+      <circle class="ldot" cx="340" cy="35" r="7" fill="#fff" stroke="#000" stroke-width="2"/>
+    </svg>
+  </div>
+</div>
+
+{% include 'advanced/navbar.html' %}
+
+<!-- ARTISTIC HERO -->
+<header id="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="h-left">
+    <div class="eyebrow pop" style="--d:.2s"><i></i>6 simple steps · First lesson is free</div>
+    <h1 class="pop" style="--d:.35s">From first message to <em>real confidence</em></h1>
+    <p class="pop" style="--d:.5s">Starting with Lumio takes minutes, not weeks. Chat with us on WhatsApp, download the app, try a free session with your matched tutor, and learn at your own pace.</p>
+    <div class="h-btns pop" style="--d:.65s">
+      <a class="pill dark" href="#step-whatsapp">Start Step 1</a>
+      <a class="pill" href="#step-schedule">Book a free session</a>
+    </div>
+    <div class="h-meta pop" style="--d:.8s">
+      <div><strong>&lt; 5 min</strong><span>WhatsApp reply</span></div>
+      <div><strong>24 hrs</strong><span>Tutor match</span></div>
+      <div><strong>$0</strong><span>First 30-min trial</span></div>
+    </div>
+  </div>
+
+  <div class="art-stage pop" style="--d:.55s" aria-label="Interactive 6-step Lumio journey map">
+    <div class="art-head">
+      <b>Tap any step to preview</b>
+      <span id="heroStepCounter">Step 1 of 6</span>
+    </div>
+    <div class="map-wrap">
+      <svg class="map-svg" viewBox="0 0 400 300" preserveAspectRatio="none">
+        <path class="map-path-bg" d="M 72 54 C 190 54, 210 48, 304 48 C 360 48, 360 150, 96 150 C 40 150, 40 150, 312 150 C 370 150, 360 246, 88 246 C 180 246, 220 246, 304 246"/>
+        <path id="heroActivePath" class="map-path-active" d="M 72 54 C 190 54, 210 48, 304 48 C 360 48, 360 150, 96 150 C 40 150, 40 150, 312 150 C 370 150, 360 246, 88 246 C 180 246, 220 246, 304 246"/>
+      </svg>
+      <button class="node n1" data-step="0" aria-pressed="true"><i>💬</i> 1. WhatsApp</button>
+      <button class="node n2" data-step="1" aria-pressed="false"><i>📱</i> 2. Get App</button>
+      <button class="node n3" data-step="2" aria-pressed="false"><i>📅</i> 3. Schedule</button>
+      <button class="node n4" data-step="3" aria-pressed="false"><i>🎓</i> 4. Free Class</button>
+      <button class="node n5" data-step="4" aria-pressed="false"><i>⏱️</i> 5. Buy Hours</button>
+      <button class="node n6" data-step="5" aria-pressed="false"><i>🚀</i> 6. Regular</button>
+    </div>
+    <div class="art-preview" id="heroPreview">
+      <div>
+        <strong id="hpTitle">1. Contact us on WhatsApp</strong>
+        <p id="hpDesc">Send a quick message with the subject and grade. A real advisor replies in under 5 minutes.</p>
+      </div>
+      <a class="circ" id="hpLink" href="#step-whatsapp" aria-label="Jump to this step">↓</a>
+    </div>
+  </div>
+</header>
+
+<!-- STICKY 6-STEP PROGRESS RAIL -->
+<nav class="rail-wrap" aria-label="Jump to step">
+  <div class="rail-in" id="stepRail">
+    <a class="rpill active" href="#step-whatsapp" data-target="step-whatsapp"><b>1</b>WhatsApp</a>
+    <a class="rpill" href="#step-app" data-target="step-app"><b>2</b>Download App</a>
+    <a class="rpill" href="#step-schedule" data-target="step-schedule"><b>3</b>Schedule Free</a>
+    <a class="rpill" href="#step-session" data-target="step-session"><b>4</b>Free Session</a>
+    <a class="rpill" href="#step-hours" data-target="step-hours"><b>5</b>Buy Hours</a>
+    <a class="rpill" href="#step-regular" data-target="step-regular"><b>6</b>Regular Classes</a>
+  </div>
+</nav>
+
+<!-- STEP 1: CONTACT US ON WHATSAPP -->
+<section id="step-whatsapp">
+  <div class="wa-grid">
+    <div class="pop reveal">
+      <div class="step-tag"><b style="background:var(--g)">1</b>Step One</div>
+      <h2>Contact us on WhatsApp</h2>
+      <p class="sub">No long forms or automated loops. Message our academic advisors directly on WhatsApp and tell us what your child needs help with.</p>
+      <div class="wa-perks">
+        <div class="wa-perk"><span>⚡</span><div><strong>Replies in under 5 minutes</strong><br>Real people available 7 days a week from 8 AM to 11 PM.</div></div>
+        <div class="wa-perk"><span>🎯</span><div><strong>Personal tutor matching</strong><br>We listen to your child’s grade, curriculum, and personality before picking a tutor.</div></div>
+        <div class="wa-perk"><span>🔒</span><div><strong>Zero pressure, zero fees</strong><br>Ask as many questions as you like before booking anything.</div></div>
+      </div>
+    </div>
+
+    <div class="wa-box bg cut pop reveal" style="--d:.15s">
+      <div class="wa-header">
+        <div class="wa-av">L</div>
+        <div>
+          <strong>Lumio Academic Advisors</strong>
+          <div class="wa-status"><i></i>Online now · Typically replies in 3 mins</div>
+        </div>
+      </div>
+
+      <span class="sched-label">1. Select student grade</span>
+      <div class="chip-row" id="waGradeChips">
+        <button class="chip" data-grade="Grades 3–5" aria-pressed="false">Grades 3–5</button>
+        <button class="chip" data-grade="Grades 6–8" aria-pressed="true">Grades 6–8</button>
+        <button class="chip" data-grade="O Level / IGCSE" aria-pressed="false">O Level / IGCSE</button>
+        <button class="chip" data-grade="A Level / SAT" aria-pressed="false">A Level / SAT</button>
+      </div>
+
+      <span class="sched-label">2. Select a subject</span>
+      <div class="chip-row" id="waSubChips">
+        <button class="chip" data-sub="Maths" aria-pressed="true">Maths</button>
+        <button class="chip" data-sub="Science" aria-pressed="false">Science</button>
+        <button class="chip" data-sub="Coding" aria-pressed="false">Coding</button>
+        <button class="chip" data-sub="English" aria-pressed="false">English</button>
+        <button class="chip" data-sub="Languages" aria-pressed="false">Languages</button>
+      </div>
+
+      <div class="wa-bubble" id="waPreviewBubble">
+        <span id="waPreviewText">Hi Lumio! I’m looking for a Maths tutor for Grades 6–8. Can we book a free trial session?</span>
+        <small>Ready to send ✓✓</small>
+      </div>
+
+      <a class="pill dark" id="waSendBtn" href="https://wa.me/923001234567" target="_blank" rel="noopener" style="width:100%">
+        <span>💬</span> Open in WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 2: DOWNLOAD OUR APP -->
+<section id="step-app">
+  <div class="app-wrap bp cut2 pop reveal">
+    <div>
+      <div class="phone" aria-label="Interactive Lumio app preview">
+        <div class="phone-notch"></div>
+        <div class="phone-screen" id="phoneScreen"></div>
+        <div class="phone-tabs" id="phoneTabs">
+          <button data-tab="0" aria-pressed="true">Home</button>
+          <button data-tab="1" aria-pressed="false">Classroom</button>
+          <button data-tab="2" aria-pressed="false">Progress</button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="step-tag"><b style="background:var(--p)">2</b>Step Two</div>
+      <h2>Download the Lumio app</h2>
+      <p class="sub">Everything lives in one calm, distraction-free app—live video lessons, interactive whiteboard, lesson recordings, homework notes, and parent reports.</p>
+      <p style="font-size:15px;font-weight:500">Tap the tabs on the phone to explore the app screens.</p>
+
+      <div class="store-row">
+        <a class="store-btn" href="#step-schedule">
+          <span style="font-size:24px"></span>
+          <span><small>Download on the</small>App Store</span>
+        </a>
+        <a class="store-btn" href="#step-schedule">
+          <span style="font-size:22px">▶</span>
+          <span><small>Get it on</small>Google Play</span>
+        </a>
+        <a class="store-btn" href="#step-schedule">
+          <span style="font-size:22px">💻</span>
+          <span><small>Or join on</small>Web Browser</span>
+        </a>
+      </div>
+
+      <div class="qr-card">
+        <svg class="qr-svg" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="4" y="4" width="18" height="18" fill="none" stroke="#000" stroke-width="4"/>
+          <rect x="10" y="10" width="6" height="6" fill="#000"/>
+          <rect x="42" y="4" width="18" height="18" fill="none" stroke="#000" stroke-width="4"/>
+          <rect x="48" y="10" width="6" height="6" fill="#000"/>
+          <rect x="4" y="42" width="18" height="18" fill="none" stroke="#000" stroke-width="4"/>
+          <rect x="10" y="48" width="6" height="6" fill="#000"/>
+          <rect x="28" y="8" width="6" height="6" fill="#000"/>
+          <rect x="28" y="20" width="6" height="12" fill="#000"/>
+          <rect x="8" y="28" width="12" height="6" fill="#000"/>
+          <rect x="28" y="38" width="8" height="8" fill="#EE5A20"/>
+          <rect x="42" y="28" width="16" height="6" fill="#000"/>
+          <rect x="42" y="42" width="6" height="16" fill="#000"/>
+          <rect x="52" y="48" width="8" height="10" fill="#000"/>
+          <rect x="28" y="52" width="10" height="6" fill="#000"/>
+        </svg>
+        <div>
+          <strong>Scan to install</strong>
+          <p style="font-size:14px">Works on iOS 15+, Android 10+, tablets, and any laptop browser.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 3: SCHEDULE A FREE SESSION -->
+<section id="step-schedule">
+  <div class="center pop reveal">
+    <div class="step-tag"><b style="background:var(--o)">3</b>Step Three</div>
+    <h2>Schedule a free session</h2>
+    <p class="sub">Pick a subject, day, and time that fits your family’s routine. No credit card required—we’ll confirm your matched tutor within 24 hours.</p>
+  </div>
+
+  <div class="sched-grid pop reveal" style="--d:.15s">
+    <div class="sched-form">
+      <div>
+        <span class="sched-label">Choose subject</span>
+        <div class="slot-grid" id="scSubjects">
+          <button class="slot-btn" data-val="Maths" aria-pressed="true">Maths</button>
+          <button class="slot-btn" data-val="Science" aria-pressed="false">Science</button>
+          <button class="slot-btn" data-val="Coding" aria-pressed="false">Coding</button>
+          <button class="slot-btn" data-val="English" aria-pressed="false">English</button>
+          <button class="slot-btn" data-val="Languages" aria-pressed="false">Languages</button>
+          <button class="slot-btn" data-val="Test prep" aria-pressed="false">Test prep</button>
+        </div>
+      </div>
+
+      <div>
+        <span class="sched-label">Choose preferred day</span>
+        <div class="slot-grid" id="scDays">
+          <button class="slot-btn" data-val="Tomorrow" aria-pressed="true">Tomorrow</button>
+          <button class="slot-btn" data-val="Thursday" aria-pressed="false">Thursday</button>
+          <button class="slot-btn" data-val="Saturday" aria-pressed="false">Saturday</button>
+          <button class="slot-btn" data-val="Sunday" aria-pressed="false">Sunday</button>
+        </div>
+      </div>
+
+      <div>
+        <span class="sched-label">Choose time slot (local time)</span>
+        <div class="slot-grid" id="scTimes">
+          <button class="slot-btn" data-val="4:00 PM" aria-pressed="false">4:00 PM</button>
+          <button class="slot-btn" data-val="5:30 PM" aria-pressed="true">5:30 PM</button>
+          <button class="slot-btn" data-val="7:00 PM" aria-pressed="false">7:00 PM</button>
+          <button class="slot-btn" data-val="11:00 AM" aria-pressed="false">11:00 AM</button>
+        </div>
+      </div>
+
+      <div class="contact-fields">
+        <input id="scName" placeholder="Student’s name (e.g. Ayaan)">
+        <input id="scPhone" placeholder="WhatsApp or Email">
+      </div>
+
+      <button class="pill dark" id="scConfirmBtn" type="button">Lock in my free 30-min session</button>
+      <div class="t-msg" id="scMsg" aria-live="polite"></div>
+    </div>
+
+    <div class="ticket bo cut">
+      <div>
+        <span style="display:inline-block;background:#fff;border:2px solid #000;border-radius:99px;padding:4px 14px;font-size:13px;font-weight:600;margin-bottom:14px">FREE TRIAL PASS</span>
+        <h3 style="font-size:32px;margin-bottom:8px">Your session summary</h3>
+        <p style="font-size:15px">Instant reminder sent via WhatsApp and the Lumio app 15 minutes before class starts.</p>
+      </div>
+
+      <div class="ticket-rows">
+        <div><span>Subject</span><strong id="tkSub">Maths</strong></div>
+        <div><span>Day</span><strong id="tkDay">Tomorrow</strong></div>
+        <div><span>Time</span><strong id="tkTime">5:30 PM</strong></div>
+        <div><span>Duration</span><strong>30 minutes</strong></div>
+        <div><span>Cost</span><strong>$0 (Free)</strong></div>
+      </div>
+
+      <p style="font-size:14px;font-weight:500">Need to reschedule? Move your free session up to 2 hours before start time at zero cost.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 4: HAVE A FREE SESSION WITH YOUR TEACHER -->
+<section id="step-session">
+  <div class="sess-in">
+    <div class="center pop reveal">
+      <div class="step-tag"><b style="background:var(--g)">4</b>Step Four</div>
+      <h2>Have a free session with your teacher</h2>
+      <p class="sub">Meet your vetted tutor live in the Lumio classroom. Click each phase below to see how we make those 30 minutes count.</p>
+    </div>
+
+    <div class="timeline-tabs pop reveal" id="timelineTabs">
+      <button class="t-step" data-phase="0" aria-pressed="true"><small>Minutes 0–5</small><strong>Warm welcome</strong></button>
+      <button class="t-step" data-phase="1" aria-pressed="false"><small>Minutes 5–20</small><strong>Live mini-lesson</strong></button>
+      <button class="t-step" data-phase="2" aria-pressed="false"><small>Minutes 20–25</small><strong>Learning check</strong></button>
+      <button class="t-step" data-phase="3" aria-pressed="false"><small>Minutes 25–30</small><strong>Personal plan</strong></button>
+    </div>
+
+    <div class="classroom pop reveal" style="--d:.15s">
+      <div class="board">
+        <div class="board-top">
+          <span class="live-dot">● Live Trial Room</span>
+          <span id="phaseClock">00:00 – 05:00</span>
+        </div>
+        <div class="board-canvas" id="boardCanvas">
+          <div>
+            <h3 id="phaseTitle">Breaking the ice</h3>
+            <p id="phaseBody">Your tutor introduces themselves, asks about your favourite topics and goals, and makes sure audio, video, and the shared whiteboard feel comfortable.</p>
+          </div>
+        </div>
+        <div class="board-foot">
+          <span>Shared whiteboard · Live video · Safe &amp; recorded</span>
+          <span id="phaseTag" style="background:var(--p);border:2px solid #000;border-radius:99px;padding:4px 12px">No pressure</span>
+        </div>
+      </div>
+
+      <div class="sess-side bg cut2">
+        <div>
+          <div class="view-toggle" role="group" aria-label="Switch perspective">
+            <button id="vStudent" aria-pressed="true">For Students</button>
+            <button id="vParent" aria-pressed="false">For Parents</button>
+          </div>
+          <h3 id="viewTitle" style="font-size:28px;margin-bottom:14px">What your child experiences</h3>
+          <ul class="sess-list" id="viewList"></ul>
+        </div>
+        <div style="border-top:2px solid #000;padding-top:16px;font-size:15px;font-weight:500">
+          Not the right vibe? Tell us after the trial and we’ll rematch you with another tutor for free.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 5: BUY HOURS -->
+<section id="step-hours">
+  <div class="center pop reveal">
+    <div class="step-tag"><b style="background:var(--p)">5</b>Step Five</div>
+    <h2>Buy flexible hours</h2>
+    <p class="sub">Loved your free session? Top up your account with an hour pack. No rigid monthly subscriptions—only pay for the hours you learn.</p>
+  </div>
+
+  <div class="packs pop reveal" id="packsGrid"></div>
+
+  <div class="pack-summary bp cut pop reveal" style="--d:.15s">
+    <div>
+      <h3 id="pkHeading" style="font-size:clamp(28px,3.6vw,42px);margin-bottom:10px">16-Hour Progress Pack</h3>
+      <p id="pkDesc" style="font-size:17px;max-width:46ch">Our most popular choice for steady weekly improvement across a full school term. Ideal for 2 lessons per week.</p>
+      <div class="pack-perks">
+        <span>✓ Unused hours never expire</span>
+        <span>✓ Share across siblings</span>
+        <span>✓ Free tutor switch anytime</span>
+        <span>✓ Pay via card or bank transfer</span>
+      </div>
+    </div>
+
+    <div class="pack-cta">
+      <strong id="pkTotal">$224</strong>
+      <small id="pkBreakdown">$14 / hour · Save 12% vs starter pack</small>
+      <a class="pill dark" id="pkBuyBtn" href="/#book" style="width:100%">Choose this pack</a>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 6: START HAVING REGULAR SESSIONS -->
+<section id="step-regular">
+  <div class="center pop reveal">
+    <div class="step-tag"><b style="background:var(--o)">6</b>Step Six</div>
+    <h2>Start having regular sessions</h2>
+    <p class="sub">Consistency builds confidence. Set your preferred weekly slots and watch grades, speed, and self-belief climb week after week.</p>
+  </div>
+
+  <div class="week-grid pop reveal" id="weekGrid">
+    <button class="day-card" data-day="0" aria-pressed="true"><small>Monday</small><strong>Live Lesson</strong><span>45–60 min 1-on-1</span></button>
+    <button class="day-card" data-day="1" aria-pressed="false"><small>Wednesday</small><strong>Practice &amp; Notes</strong><span>App worksheet</span></button>
+    <button class="day-card" data-day="2" aria-pressed="false"><small>Thursday</small><strong>Live Lesson</strong><span>Exam &amp; Q&amp;A</span></button>
+    <button class="day-card" data-day="3" aria-pressed="false"><small>Friday</small><strong>Parent Report</strong><span>Weekly summary</span></button>
+    <button class="day-card" data-day="4" aria-pressed="false"><small>Weekend</small><strong>Replay &amp; Revise</strong><span>Recorded video</span></button>
+  </div>
+
+  <div class="day-detail bg cut2 pop reveal" id="dayDetail">
+    <div>
+      <h3 id="ddTitle">Monday · Your live one-to-one session</h3>
+      <p id="ddText" style="font-size:17px;max-width:50ch">Join from the Lumio app with one tap. Your tutor picks up right where you left off, introduces new concepts with live visual examples, and works through problems together.</p>
+    </div>
+    <div style="background:#fff;border:2px solid #000;border-radius:22px;padding:20px">
+      <strong style="font:400 22px 'Young Serif',serif;display:block;margin-bottom:6px" id="ddBadge">Included every week</strong>
+      <p style="font-size:15px" id="ddNote">Automatic calendar &amp; WhatsApp reminders 15 minutes before every session so you never miss a class.</p>
+    </div>
+  </div>
+
+  <div class="routine-stats pop reveal">
+    <div><strong>100%</strong><span>lessons recorded</span></div>
+    <div><strong>Weekly</strong><span>parent progress reports</span></div>
+    <div><strong>12 hrs</strong><span>free rescheduling window</span></div>
+    <div><strong>24/7</strong><span>WhatsApp support</span></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <h2 class="center">Questions about getting started</h2>
+  <p class="sub center" style="margin-left:auto;margin-right:auto">Clear answers before you book your first lesson.</p>
+  <div class="faq" id="faqbox"></div>
+</section>
+
+<!-- FINAL CTA -->
+<div class="final-wrap">
+  <div class="final-cta bo cut pop reveal">
+    <div>
+      <h2>Ready for Step 1?</h2>
+      <p>Say hello on WhatsApp or book directly online. Your child’s first 30-minute session is completely free.</p>
+      <div class="final-actions">
+        <a class="pill dark" href="https://wa.me/923001234567" target="_blank" rel="noopener">💬 Contact on WhatsApp</a>
+        <a class="pill bw" href="/#book">Book free session</a>
+      </div>
+    </div>
+    <div class="final-badge">
+      <strong>$0</strong>
+      <p style="font-weight:600;margin-bottom:6px">First 30-min trial lesson</p>
+      <p style="font-size:14px">No card needed · Matched in 24 hrs</p>
+    </div>
+  </div>
+</div>
+
+{% include 'advanced/footer.html' %}
+
+<script>
+/* =========================================================
+   1. OPENING ANIMATION (Split Gate + Drawing Path)
+   ========================================================= */
+(function initLoader() {
+  var loader = document.getElementById('loader');
+  var pathEl = document.getElementById('lPathDraw');
+  var stepText = document.getElementById('lStepText');
+  var dots = document.querySelectorAll('.ldot');
+  var labels = [
+    'Step 1: Say hello on WhatsApp',
+    'Step 2: Download the Lumio app',
+    'Step 3: Schedule your free session',
+    'Step 4: Meet your matched teacher',
+    'Step 5: Choose flexible hours',
+    'Step 6: Start learning every week!'
+  ];
+  var idx = 0;
+  var totalLen = 420;
+
+  var iv = setInterval(function () {
+    if (idx < dots.length) {
+      dots[idx].classList.add('on');
+      stepText.textContent = labels[idx];
+      var offset = totalLen - ((idx + 1) / dots.length) * totalLen;
+      pathEl.style.strokeDashoffset = offset;
+      idx++;
+    } else {
+      clearInterval(iv);
+      setTimeout(function () {
+        loader.classList.add('done');
+        document.body.classList.add('ready');
+        setTimeout(function () {
+          loader.style.display = 'none';
+        }, 1150);
+      }, 260);
+    }
+  }, 210);
+})();
+
+/* =========================================================
+   2. HERO INTERACTIVE 6-STEP CONSTELLATION MAP
+   ========================================================= */
+(function initHeroMap() {
+  var steps = [
+    { title: '1. Contact us on WhatsApp', desc: 'Send a quick message with the subject and grade. A real advisor replies in under 5 minutes.', href: '#step-whatsapp', pct: 0.05 },
+    { title: '2. Download the Lumio app', desc: 'Install our clean iOS, Android, or web app for live video, whiteboard, and replays.', href: '#step-app', pct: 0.24 },
+    { title: '3. Schedule a free session', desc: 'Pick a day and time that fits your week. No credit card needed to book.', href: '#step-schedule', pct: 0.45 },
+    { title: '4. Have a free session with your teacher', desc: 'Experience a 30-minute live one-to-one lesson and get a custom study plan.', href: '#step-session', pct: 0.65 },
+    { title: '5. Buy flexible hours', desc: 'Choose an hour pack starting at $12/hr. Unused hours never expire.', href: '#step-hours', pct: 0.84 },
+    { title: '6. Start regular sessions', desc: 'Lock in weekly lessons, track progress reports, and watch confidence soar.', href: '#step-regular', pct: 1 }
+  ];
+
+  var nodes = document.querySelectorAll('.node');
+  var activePath = document.getElementById('heroActivePath');
+  var pathLen = activePath.getTotalLength ? activePath.getTotalLength() : 1200;
+  activePath.style.strokeDasharray = pathLen;
+  activePath.style.strokeDashoffset = pathLen * 0.95;
+
+  var hpTitle = document.getElementById('hpTitle');
+  var hpDesc = document.getElementById('hpDesc');
+  var hpLink = document.getElementById('hpLink');
+  var counter = document.getElementById('heroStepCounter');
+  var preview = document.getElementById('heroPreview');
+  var current = 0;
+
+  function selectStep(i) {
+    current = i;
+    nodes.forEach(function (n, idx) {
+      n.setAttribute('aria-pressed', idx === i);
+    });
+    var s = steps[i];
+    hpTitle.textContent = s.title;
+    hpDesc.textContent = s.desc;
+    hpLink.href = s.href;
+    counter.textContent = 'Step ' + (i + 1) + ' of 6';
+    activePath.style.strokeDashoffset = pathLen * (1 - s.pct);
+    preview.style.animation = 'none';
+    preview.offsetWidth;
+    preview.style.animation = 'fd .35s';
+  }
+
+  nodes.forEach(function (n) {
+    n.addEventListener('click', function () {
+      selectStep(Number(n.dataset.step));
+    });
+  });
+
+  var autoPlay = setInterval(function () {
+    selectStep((current + 1) % steps.length);
+  }, 4500);
+
+  document.querySelector('.art-stage').addEventListener('pointerdown', function () {
+    clearInterval(autoPlay);
+  });
+
+  selectStep(0);
+})();
+
+/* =========================================================
+   3. SCROLL REVEAL & STICKY STEP RAIL HIGHLIGHT
+   ========================================================= */
+var revealObserver = new IntersectionObserver(function (entries) {
+  entries.forEach(function (entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.14 });
+
+document.querySelectorAll('.reveal').forEach(function (el) {
+  revealObserver.observe(el);
+});
+
+var stepIds = ['step-whatsapp', 'step-app', 'step-schedule', 'step-session', 'step-hours', 'step-regular'];
+var railLinks = document.querySelectorAll('.rpill');
+var railIn = document.getElementById('stepRail');
+var activeStepId = stepIds[0];
+
+function scrollRailToActive(activeLink, instant) {
+  if (!railIn || !activeLink || railIn.scrollWidth <= railIn.clientWidth) return;
+  var railRect = railIn.getBoundingClientRect();
+  var linkRect = activeLink.getBoundingClientRect();
+  var targetLeft =
+    railIn.scrollLeft + (linkRect.left - railRect.left) - (railRect.width / 2) + (linkRect.width / 2);
+  var maxScroll = railIn.scrollWidth - railIn.clientWidth;
+  railIn.scrollTo({
+    left: Math.max(0, Math.min(maxScroll, targetLeft)),
+    behavior: instant ? 'auto' : 'smooth'
+  });
+}
+
+function setActiveStep(id, instant) {
+  var changed = id !== activeStepId;
+  activeStepId = id;
+  var activeLink = null;
+  railLinks.forEach(function (link) {
+    var isMatch = link.dataset.target === id;
+    link.classList.toggle('active', isMatch);
+    if (isMatch) activeLink = link;
+  });
+  if (changed || instant) {
+    scrollRailToActive(activeLink, instant);
+  }
+}
+
+railLinks.forEach(function (link) {
+  link.addEventListener('click', function () {
+    setActiveStep(link.dataset.target, false);
+  });
+});
+
+var sectionSpy = new IntersectionObserver(function (entries) {
+  entries.forEach(function (entry) {
+    if (entry.isIntersecting) {
+      setActiveStep(entry.target.id, false);
+    }
+  });
+}, { rootMargin: '-30% 0px -55% 0px' });
+
+stepIds.forEach(function (id) {
+  var el = document.getElementById(id);
+  if (el) sectionSpy.observe(el);
+});
+
+window.addEventListener('resize', function () {
+  var currentActive = railIn && railIn.querySelector('.rpill.active');
+  if (currentActive) scrollRailToActive(currentActive, true);
+});
+
+/* =========================================================
+   4. STEP 1: INTERACTIVE WHATSAPP MESSAGE COMPOSER
+   ========================================================= */
+(function initWhatsApp() {
+  var grade = 'Grades 6–8';
+  var subject = 'Maths';
+  var previewText = document.getElementById('waPreviewText');
+  var sendBtn = document.getElementById('waSendBtn');
+
+  function updateWA() {
+    var msg = 'Hi Lumio! I’m looking for a ' + subject + ' tutor for ' + grade + '. Can we book a free trial session?';
+    previewText.textContent = msg;
+    sendBtn.href = 'https://wa.me/923069440666?text=' + encodeURIComponent(msg);
+  }
+
+  document.getElementById('waGradeChips').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-grade]');
+    if (!btn) return;
+    grade = btn.dataset.grade;
+    this.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b === btn); });
+    updateWA();
+  });
+
+  document.getElementById('waSubChips').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-sub]');
+    if (!btn) return;
+    subject = btn.dataset.sub;
+    this.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b === btn); });
+    updateWA();
+  });
+
+  updateWA();
+})();
+
+/* =========================================================
+   5. STEP 2: INTERACTIVE PHONE APP PREVIEW
+   ========================================================= */
+(function initPhoneApp() {
+  var screens = [
+    '<div class="p-card bg"><strong>Next class in 15m</strong><small>Maths with Ms. Amna · 5:30 PM</small></div>' +
+    '<div class="p-card"><strong>Hours remaining: 12.5</strong><small>Flexible pack · Never expires</small><div class="p-bar"><div style="width:76%"></div></div></div>' +
+    '<div class="p-card bp"><strong>Homework ready</strong><small>Quadratic equations · 5 practice problems</small></div>',
+
+    '<div class="p-card bo"><strong>Live Whiteboard</strong><small>2x + 6 = 18 → x = 6 ✓</small></div>' +
+    '<div class="p-card"><strong>HD Video &amp; Audio</strong><small>One-tap join · Low bandwidth friendly</small></div>' +
+    '<div class="p-card bg"><strong>Auto-Recording ON</strong><small>Saved automatically for exam revision</small></div>',
+
+    '<div class="p-card bp"><strong>Weekly Parent Report</strong><small>Algebra confidence up 24% this month</small><div class="p-bar"><div style="width:88%"></div></div></div>' +
+    '<div class="p-card"><strong>Tutor Note</strong><small>“Ayaan solved every word problem independently today!”</small></div>' +
+    '<div class="p-card bg"><strong>4-Week Streak 🔥</strong><small>8 of 8 scheduled sessions completed</small></div>'
+  ];
+
+  var screenEl = document.getElementById('phoneScreen');
+  var tabsEl = document.getElementById('phoneTabs');
+
+  function showTab(i) {
+    screenEl.innerHTML = screens[i];
+    tabsEl.querySelectorAll('button').forEach(function (b, idx) {
+      b.setAttribute('aria-pressed', idx === i);
+    });
+  }
+
+  tabsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-tab]');
+    if (!b) return;
+    showTab(Number(b.dataset.tab));
+  });
+
+  showTab(0);
+})();
+
+/* =========================================================
+   6. STEP 3: INTERACTIVE FREE SESSION SCHEDULER
+   ========================================================= */
+(function initScheduler() {
+  var state = { sub: 'Maths', day: 'Tomorrow', time: '5:30 PM' };
+
+  function bindGroup(id, key, targetId) {
+    document.getElementById(id).addEventListener('click', function (e) {
+      var btn = e.target.closest('.slot-btn');
+      if (!btn) return;
+      state[key] = btn.dataset.val;
+      this.querySelectorAll('.slot-btn').forEach(function (b) { b.setAttribute('aria-pressed', b === btn); });
+      document.getElementById(targetId).textContent = state[key];
+    });
+  }
+
+  bindGroup('scSubjects', 'sub', 'tkSub');
+  bindGroup('scDays', 'day', 'tkDay');
+  bindGroup('scTimes', 'time', 'tkTime');
+
+  document.getElementById('scConfirmBtn').addEventListener('click', function () {
+    var name = document.getElementById('scName').value.trim();
+    var contact = document.getElementById('scPhone').value.trim();
+    var msg = document.getElementById('scMsg');
+
+    if (!name) {
+      msg.className = 't-msg err';
+      msg.textContent = 'Please enter the student’s name to reserve your free slot.';
+      return;
+    }
+    if (!contact || contact.length < 5) {
+      msg.className = 't-msg err';
+      msg.textContent = 'Enter a WhatsApp number or email so we can send the join link.';
+      return;
+    }
+
+    var dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    var resolvedDay = state.day === 'Tomorrow'
+      ? dayNames[(new Date().getDay() + 1) % 7]
+      : state.day;
+
+    var params = new URLSearchParams({
+      student_name: name,
+      subject: state.sub,
+      preferred_day: resolvedDay,
+      preferred_time: state.time
+    });
+
+    if (state.day === 'Tomorrow') {
+      params.set('day_note', 'Tomorrow (' + resolvedDay + ')');
+    }
+
+    if (contact.indexOf('@') > -1) {
+      if (contact.indexOf('@') < 1 || contact.indexOf('.', contact.indexOf('@') + 2) < 0) {
+        msg.className = 't-msg err';
+        msg.textContent = 'Enter a valid email, like you@example.com.';
+        return;
+      }
+      params.set('email', contact);
+      params.set('preferred_contact', 'Email');
+    } else {
+      params.set('phone', contact);
+      params.set('preferred_contact', 'WhatsApp');
+    }
+
+    window.location.href = "{% url 'book_free_lesson' %}?" + params.toString() + "#booking-studio";
+  });
+})();
+
+/* =========================================================
+   7. STEP 4: FREE SESSION TIMELINE & PERSPECTIVE TOGGLE
+   ========================================================= */
+(function initSessionTimeline() {
+  var phases = [
+    { clock: '00:00 – 05:00', title: 'Breaking the ice', body: 'Your tutor introduces themselves, asks about favourite topics and school goals, and makes sure audio, video, and the shared whiteboard feel comfortable.', tag: 'Friendly start' },
+    { clock: '05:00 – 20:00', title: 'Interactive mini-lesson', body: 'Together you tackle a real topic from your child’s current syllabus using diagrams, live annotations, and encouraging step-by-step guidance.', tag: 'Hands-on learning' },
+    { clock: '20:00 – 25:00', title: 'Learning style check', body: 'The tutor notes how your child learns best—visual, practice-first, or discussion-led—and identifies quick wins to boost confidence immediately.', tag: 'Personalised' },
+    { clock: '25:00 – 30:00', title: 'Your custom roadmap', body: 'Parents are welcome to join for the last 5 minutes to hear honest feedback, recommended weekly hours, and a clear plan for upcoming exams.', tag: 'Clear next steps' }
+  ];
+
+  var tabs = document.getElementById('timelineTabs');
+  var canvas = document.getElementById('boardCanvas');
+
+  tabs.addEventListener('click', function (e) {
+    var btn = e.target.closest('.t-step');
+    if (!btn) return;
+    var p = phases[Number(btn.dataset.phase)];
+    tabs.querySelectorAll('.t-step').forEach(function (b) { b.setAttribute('aria-pressed', b === btn); });
+    document.getElementById('phaseClock').textContent = p.clock;
+    document.getElementById('phaseTitle').textContent = p.title;
+    document.getElementById('phaseBody').textContent = p.body;
+    document.getElementById('phaseTag').textContent = p.tag;
+    canvas.style.animation = 'none';
+    canvas.offsetWidth;
+    canvas.style.animation = 'fd .35s';
+  });
+
+  var views = {
+    student: {
+      title: 'What your child experiences',
+      items: [
+        'A warm, patient tutor who never rushes questions',
+        'Drawing and solving together on a shared digital whiteboard',
+        'Zero classroom embarrassment—ask anything freely',
+        'Walking away feeling “I actually get this!”'
+      ]
+    },
+    parent: {
+      title: 'What parents get out of it',
+      items: [
+        'Honest assessment of current strengths and gaps',
+        'A recommended study pace tailored to your exam dates',
+        'Chance to meet the tutor before spending a single dollar',
+        'Free rematch guarantee if you want to try another teacher'
+      ]
+    }
+  };
+
+  var vStudent = document.getElementById('vStudent');
+  var vParent = document.getElementById('vParent');
+
+  function renderView(key) {
+    var v = views[key];
+    document.getElementById('viewTitle').textContent = v.title;
+    document.getElementById('viewList').innerHTML = v.items.map(function (item) {
+      return '<li><b>✓</b><span>' + item + '</span></li>';
+    }).join('');
+    vStudent.setAttribute('aria-pressed', key === 'student');
+    vParent.setAttribute('aria-pressed', key === 'parent');
+  }
+
+  vStudent.addEventListener('click', function () { renderView('student'); });
+  vParent.addEventListener('click', function () { renderView('parent'); });
+  renderView('student');
+})();
+
+/* =========================================================
+   8. STEP 5: INTERACTIVE HOUR PACKS
+   ========================================================= */
+(function initHourPacks() {
+  var packs = [
+    { hours: 4, rate: 16, name: '4-Hour Starter Pack', badge: '', save: 'Flexible pay-as-you-go', desc: 'Great for trying out regular lessons or getting quick help before an upcoming class test.' },
+    { hours: 8, rate: 15, name: '8-Hour Monthly Pack', badge: '', save: 'Save 6% vs starter pack', desc: 'Ideal for two lessons a week over a month to build steady homework and concept mastery.' },
+    { hours: 16, rate: 14, name: '16-Hour Progress Pack', badge: 'Most popular', save: 'Save 12% vs starter pack', desc: 'Our most popular choice for steady weekly improvement across a full school term.' },
+    { hours: 32, rate: 12, name: '32-Hour Exam Pack', badge: 'Best value', save: 'Save 25% · Lowest rate', desc: 'Best for O/A Level, IGCSE, or SAT prep—or families sharing hours across siblings.' }
+  ];
+
+  var grid = document.getElementById('packsGrid');
+  var selected = 2;
+
+  function renderPacks() {
+    grid.innerHTML = '';
+    packs.forEach(function (pk, i) {
+      var btn = document.createElement('button');
+      btn.className = 'pack';
+      btn.setAttribute('aria-pressed', i === selected);
+      btn.innerHTML =
+        (pk.badge ? '<span class="badge-sm">' + pk.badge + '</span>' : '') +
+        '<h3>' + pk.hours + ' hrs</h3>' +
+        '<div class="rate">$' + pk.rate + ' / hour</div>' +
+        '<div class="total"><span>Total</span><strong>$' + (pk.hours * pk.rate) + '</strong></div>';
+      btn.addEventListener('click', function () {
+        selected = i;
+        renderPacks();
+      });
+      grid.appendChild(btn);
+    });
+
+    var cur = packs[selected];
+    document.getElementById('pkHeading').textContent = cur.name;
+    document.getElementById('pkDesc').textContent = cur.desc;
+    document.getElementById('pkTotal').textContent = '$' + (cur.hours * cur.rate);
+    document.getElementById('pkBreakdown').textContent = '$' + cur.rate + ' / hour · ' + cur.save;
+    document.getElementById('pkBuyBtn').textContent = 'Select ' + cur.hours + '-Hour Pack';
+  }
+
+  renderPacks();
+})();
+
+/* =========================================================
+   9. STEP 6: WEEKLY ROUTINE EXPLORER
+   ========================================================= */
+(function initWeekRoutine() {
+  var days = [
+    { title: 'Monday · Your live one-to-one session', text: 'Join from the Lumio app with one tap. Your tutor picks up right where you left off, introduces new concepts with visual examples, and works through problems together.', badge: 'Included every week', note: 'Automatic calendar & WhatsApp reminders 15 minutes before every session so you never miss a class.' },
+    { title: 'Wednesday · Light practice in the app', text: 'Short, focused practice questions assigned by your tutor keep concepts fresh without overwhelming school homework.', badge: '15-min booster', note: 'Stuck on a question? Snap a photo in the app so your tutor can review it first in the next class.' },
+    { title: 'Thursday · Second live session & Q&A', text: 'Review practice work, clear any tricky school topics from the week, and build speed with past-paper style questions.', badge: 'Consistent rhythm', note: 'Need to swap Thursday to Friday this week? Reschedule free up to 12 hours ahead.' },
+    { title: 'Friday · Weekly parent progress report', text: 'A clear, jargon-free summary lands in your app and inbox showing topics mastered, homework completion, and next week’s focus.', badge: 'Full transparency', note: 'No more guessing how tutoring is going—see measurable progress every single week.' },
+    { title: 'Weekend · Rewatch lesson recordings', text: 'Every live lesson is automatically recorded and saved in your library, making exam revision calm and effortless.', badge: 'Unlimited replays', note: 'Students love replaying tricky explanations right before Monday quizzes.' }
+  ];
+
+  var weekGrid = document.getElementById('weekGrid');
+  var detail = document.getElementById('dayDetail');
+
+  weekGrid.addEventListener('click', function (e) {
+    var card = e.target.closest('.day-card');
+    if (!card) return;
+    var d = days[Number(card.dataset.day)];
+    weekGrid.querySelectorAll('.day-card').forEach(function (c) { c.setAttribute('aria-pressed', c === card); });
+    document.getElementById('ddTitle').textContent = d.title;
+    document.getElementById('ddText').textContent = d.text;
+    document.getElementById('ddBadge').textContent = d.badge;
+    document.getElementById('ddNote').textContent = d.note;
+    detail.style.animation = 'none';
+    detail.offsetWidth;
+    detail.style.animation = 'fd .35s';
+  });
+})();
+
+/* =========================================================
+   10. FAQ ACCORDION
+   ========================================================= */
+(function initFAQ() {
+  var faqs = [
+    ['Do I have to pay anything before the free session?', 'No. Your first 30-minute session is completely free with no card details required. You only buy hours if you love your tutor.'],
+    ['Do purchased hours expire if we take a holiday?', 'Never. Your hours stay safely in your Lumio wallet for as long as you need—even across school breaks or between terms.'],
+    ['Can siblings share the same hour pack?', 'Yes! You can use one hour pack across multiple children and different subjects from the same parent account.'],
+    ['Do we have to use the mobile app, or can we use a laptop?', 'Both work seamlessly. Most students join on a laptop or tablet for the larger whiteboard, while parents use the mobile app for schedules and weekly reports.'],
+    ['What if we want to change our tutor after buying hours?', 'Just message us on WhatsApp. We’ll match you with a new tutor within 24 hours at no extra cost, and all your remaining hours carry over.']
+  ];
+
+  var box = document.getElementById('faqbox');
+  faqs.forEach(function (item) {
+    var btn = document.createElement('button');
+    btn.textContent = item[0];
+    btn.setAttribute('aria-expanded', 'false');
+    var ans = document.createElement('div');
+    ans.className = 'a';
+    ans.innerHTML = '<p>' + item[1] + '</p>';
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', !open);
+      ans.style.maxHeight = open ? '0' : ans.scrollHeight + 'px';
+    });
+    box.appendChild(btn);
+    box.appendChild(ans);
+  });
+})();
+</script>
+</body>
+</html>
+```[cite: 5]

@@ -1,0 +1,613 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0c0c0e">
+<title>Lumio – Become a Tutor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p:#CFA8F0;
+  --o:#EE5A20;
+  --g:#6EC6A8;
+  --ink:#0c0c0e;
+  --it:10px;
+  --iw:126px;
+  --ih:37px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{font-family:'Inter',system-ui,sans-serif;background:#fff;color:#000;line-height:1.5;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.05}
+a{color:inherit;text-decoration:none}
+section{padding:76px 6vw;max-width:1280px;margin:auto}
+h2{font-size:clamp(34px,4.6vw,58px);margin-bottom:14px}
+.center{text-align:center}
+.sub{max-width:56ch;font-size:18px;margin-bottom:34px;color:#1a1a1a}
+.center .sub{margin-left:auto;margin-right:auto}
+:focus-visible{outline:3px solid #000;outline-offset:3px}
+
+/* Lumio Signature Shapes & Controls */
+.cut{border-radius:30px;clip-path:polygon(0 0,calc(100% - 54px) 0,100% 54px,100% 100%,0 100%)}
+.cut2{border-radius:30px;clip-path:polygon(0 0,calc(100% - 42px) 0,100% 42px,100% 100%,42px 100%,0 calc(100% - 42px))}
+.bp{background:var(--p)}.bo{background:var(--o)}.bg{background:var(--g)}.bw{background:#fff}
+
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:2px solid #000;border-radius:999px;padding:12px 26px;font:600 15px 'Inter',sans-serif;background:transparent;color:#000;cursor:pointer;transition:background .2s,color .2s,transform .2s;white-space:nowrap}
+.pill:hover{background:#000;color:#fff;transform:translateY(-2px)}
+.pill.dark{background:#000;color:#fff}
+.pill.dark:hover{background:var(--g);color:#000}
+.pill.light{background:#fff;color:#000;border-color:#fff}
+.pill.light:hover{background:var(--p);border-color:var(--p)}
+.pill.sm{padding:8px 16px;font-size:13px}
+
+input,select,textarea{width:100%;padding:13px 18px;border:2px solid #000;font:inherit;background:#fff;color:#000;transition:box-shadow .15s}
+input,select{border-radius:16px}
+textarea{border-radius:20px;min-height:118px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 4px var(--g)}
+
+/* =========================================================
+   OPENING ANIMATION: Faculty Shutter Wipe
+   ========================================================= */
+#loader{position:fixed;inset:0;z-index:220;background:var(--ink);display:grid;place-items:center;transition:transform .95s cubic-bezier(.76,0,.24,1)}
+#loader.done{transform:translateY(-102%)}
+.l-inner{text-align:center;color:#fff;padding:24px}
+.l-badge{display:inline-block;background:var(--g);color:#000;border:2px solid #fff;border-radius:999px;padding:5px 16px;font:700 12px 'Inter',sans-serif;letter-spacing:1.2px;margin-bottom:14px}
+.l-inner b{display:block;font:400 clamp(38px,7vw,76px) 'Young Serif',serif;letter-spacing:-.01em}
+.l-bar{width:min(240px,70vw);height:6px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin:18px auto 0}
+.l-bar span{display:block;height:100%;width:0;background:var(--o);transition:width .75s cubic-bezier(.2,.9,.2,1)}
+#loader.go .l-bar span{width:100%}
+
+/* =========================================================
+   HERO SECTION: High-Contrast Dark Faculty Stage + Earnings Calc
+   ========================================================= */
+.hero-wrap{padding:106px 4vw 28px;max-width:1360px;margin:auto}
+#hero{background:var(--ink);color:#fff;border-radius:42px;border:2px solid #000;padding:clamp(34px,5vw,66px);display:grid;grid-template-columns:1.15fr .92fr;gap:42px;align-items:center;position:relative;overflow:hidden}
+#hero::before{content:"";position:absolute;width:36vw;height:36vw;right:-10vw;top:-14vw;border-radius:50%;background:radial-gradient(circle,rgba(207,168,240,.28),transparent 68%);pointer-events:none}
+#hero::after{content:"";position:absolute;width:30vw;height:30vw;left:-10vw;bottom:-14vw;border-radius:50%;background:radial-gradient(circle,rgba(110,198,168,.24),transparent 68%);pointer-events:none}
+
+.pop{opacity:0;transform:translateY(32px);transition:opacity .7s,transform .8s cubic-bezier(.2,.9,.2,1);transition-delay:var(--d,0s)}
+body.ready .pop,.pop.show{opacity:1;transform:none}
+
+.h-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 16px;font-size:13px;font-weight:600;margin-bottom:22px;color:#fff}
+.h-pill i{width:9px;height:9px;border-radius:50%;background:var(--g)}
+
+.hero-left h1{font-size:clamp(40px,5.5vw,78px);margin-bottom:20px;max-width:12ch}
+.hero-left h1 em{font-style:normal;color:var(--p)}
+.hero-left p{font-size:18px;color:#c9cbd4;max-width:44ch;margin-bottom:28px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-top:1px solid rgba(255,255,255,.18);padding-top:22px}
+.hero-stats strong{display:block;font:400 clamp(24px,3vw,34px) 'Young Serif',serif;color:var(--g)}
+.hero-stats span{font-size:13px;color:#b6b8c0}
+
+/* Interactive Monthly Earnings Calculator Card */
+.calc-card{background:#fff;color:#000;border:2px solid #000;border-radius:32px;padding:clamp(24px,3.2vw,34px);box-shadow:10px 10px 0 var(--o);position:relative;z-index:2}
+.calc-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.calc-head b{font:400 24px 'Young Serif',serif}
+.calc-head span{background:var(--p);border:2px solid #000;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700}
+
+.calc-amount{background:#faf5fd;border:2px solid #000;border-radius:22px;padding:18px 20px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.calc-amount strong{font:400 clamp(34px,4vw,48px) 'Young Serif',serif;line-height:1}
+.calc-amount small{font-size:13px;font-weight:600;color:#444}
+
+.slider-row{margin-bottom:18px}
+.slider-row label{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:8px}
+.slider-row input[type="range"]{padding:0;border:0;border-radius:99px;accent-color:#000;cursor:pointer;box-shadow:none}
+.calc-note{font-size:13px;color:#444;border-top:2px dashed #000;padding-top:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* =========================================================
+   WHY TUTORS STAY (4-CARD BENTO STRIP)
+   ========================================================= */
+.perks-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.perk{border:2px solid #000;border-radius:28px;padding:26px 22px;display:grid;gap:10px;transition:transform .2s,box-shadow .2s}
+.perk:hover{transform:translateY(-4px);box-shadow:6px 6px 0 #000}
+.perk .ico{width:46px;height:46px;border-radius:50%;border:2px solid #000;background:#fff;display:grid;place-items:center;font-size:20px}
+.perk h3{font-size:24px}
+.perk p{font-size:14px}
+
+/* =========================================================
+   CONFIRMATION BANNER (AFTER DB SAVE)
+   ========================================================= */
+.confirm-wrap{max-width:980px;margin:0 auto 24px;padding:0 6vw}
+.confirm-card{border:2px solid #000;background:var(--g);padding:clamp(28px,4vw,44px);box-shadow:10px 10px 0 #000;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+.confirm-card h2{font-size:clamp(30px,4vw,48px);margin-bottom:10px}
+.confirm-box{background:#fff;border:2px solid #000;border-radius:24px;padding:20px;display:grid;gap:10px;font-size:14px}
+.confirm-box div{display:flex;justify-content:space-between;gap:12px;border-bottom:1.5px dashed #000;padding-bottom:8px}
+.confirm-box div:last-child{border:0;padding-bottom:0}
+
+/* =========================================================
+   APPLICATION STUDIO (FORM LEFT + LIVE TUTOR CARD RIGHT)
+   ========================================================= */
+#apply{max-width:none;background:#f7f7f5;border-top:2px solid #000;border-bottom:2px solid #000}
+.apply-in{max-width:1280px;margin:auto;display:grid;grid-template-columns:1.35fr .75fr;gap:38px;align-items:start}
+
+.app-form{display:grid;gap:24px}
+.sec-card{background:#fff;border:2px solid #000;border-radius:28px;padding:clamp(24px,3.4vw,36px);display:grid;gap:18px;box-shadow:7px 7px 0 #000}
+.sec-top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:14px}
+.sec-top h3{font-size:clamp(23px,2.6vw,30px)}
+.sec-tag{border:2px solid #000;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700}
+
+.flabel{display:block;font-weight:600;font-size:14px;margin-bottom:7px}
+.req{color:var(--o)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+
+/* Multi-select pills */
+.chip-group{display:flex;flex-wrap:wrap;gap:9px}
+.chip-opt{position:relative}
+.chip-opt input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.chip-opt span{display:inline-flex;align-items:center;gap:6px;border:2px solid #000;border-radius:14px;background:#fff;padding:9px 15px;font:500 14px 'Inter',sans-serif;cursor:pointer;transition:transform .15s,background .15s,color .15s}
+.chip-opt:hover span{transform:translateY(-2px);background:#faf5fd}
+.chip-opt input:checked + span{background:#000;color:#fff}
+
+/* CV Upload Dropzone */
+.dropzone{position:relative;border:2.5px dashed #000;border-radius:24px;background:#faf5fd;padding:28px 22px;text-align:center;cursor:pointer;transition:background .2s,border-color .2s}
+.dropzone:hover,.dropzone.drag{background:var(--p)}
+.dropzone input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;padding:0;border:0}
+.dz-ico{width:54px;height:54px;border-radius:50%;border:2px solid #000;background:#fff;display:grid;place-items:center;font-size:24px;margin:0 auto 10px}
+.dz-title{font:600 16px 'Inter',sans-serif;margin-bottom:4px}
+.dz-sub{font-size:13px;color:#444}
+.dz-file{display:none;margin-top:12px;background:#fff;border:2px solid #000;border-radius:999px;padding:6px 16px;font-size:13px;font-weight:600}
+.dz-file.show{display:inline-block}
+
+/* Validation Errors */
+.err-banner{background:#ffe8e2;border:2px solid #000;border-radius:20px;padding:15px 20px;font-size:15px;font-weight:600;color:#8e1e08}
+.field-err{color:#b3260e;font-size:13px;font-weight:600;margin-top:6px;list-style:none}
+
+/* Submit Box */
+.submit-bar{border:2px solid #000;padding:28px 32px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+
+/* Sticky Sidebar: Live Tutor Card Preview */
+.side{position:sticky;top:110px;display:grid;gap:20px}
+.preview-card{border:2px solid #000;border-radius:30px;background:#fff;overflow:hidden;box-shadow:8px 8px 0 #000}
+.pv-head{background:var(--p);padding:22px 24px;border-bottom:2px solid #000;display:flex;align-items:center;gap:14px}
+.pv-avatar{width:56px;height:56px;border-radius:50%;border:2px solid #000;background:#fff;display:grid;place-items:center;font:400 24px 'Young Serif',serif;flex:none}
+.pv-head h4{font:400 24px 'Young Serif',serif;line-height:1.1}
+.pv-head small{font-size:13px;font-weight:600}
+.pv-body{padding:22px 24px;display:grid;gap:14px}
+.pv-tags{display:flex;flex-wrap:wrap;gap:6px}
+.pv-tags span{background:#f4f4f6;border:1.5px solid #000;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600}
+.pv-bio{font-size:14px;color:#222;line-height:1.55}
+.pv-meta{display:flex;justify-content:space-between;font-size:13px;font-weight:600;border-top:2px dashed #000;padding-top:12px}
+
+.process-card{border:2px solid #000;background:var(--ink);color:#fff;border-radius:28px;padding:24px;display:grid;gap:12px}
+.process-card h4{font:400 22px 'Young Serif',serif;color:var(--g)}
+.process-card ol{padding-left:18px;display:grid;gap:8px;font-size:14px;color:#d2d4dc}
+
+/* Grid safety */
+#hero>*,.apply-in>*,.two-col>*,.perks-grid>*,.confirm-card>*{min-width:0}
+
+@media(max-width:980px){
+  .hero-wrap{padding-top:calc(var(--it) + var(--ih) + 38px)}
+  #hero,.apply-in,.confirm-card{grid-template-columns:1fr}
+  .perks-grid{grid-template-columns:1fr 1fr}
+  .side{position:static}
+}
+@media(max-width:600px){
+  section{padding:56px 6vw}
+  .two-col,.perks-grid,.hero-stats{grid-template-columns:1fr}
+  .sec-card{padding:22px;box-shadow:5px 5px 0 #000}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .pop{opacity:1;transform:none}
+}
+</style>
+</head>
+<body class="{% if submitted_app or form.errors %}ready{% endif %}">
+
+{% if not submitted_app and not form.errors %}
+<!-- OPENING ANIMATION -->
+<div id="loader" aria-hidden="true">
+  <div class="l-inner">
+    <span class="l-badge">LUMIO FACULTY</span>
+    <b>Teach what you love.</b>
+    <div class="l-bar"><span></span></div>
+  </div>
+</div>
+{% endif %}
+
+{% include 'advanced/navbar.html' %}
+
+<!-- HERO SECTION -->
+<div class="hero-wrap">
+  <header id="hero">
+    <div class="hero-left">
+      <div class="h-pill pop" style="--d:.15s"><i></i>Applications open · Reviewed in 1 business day</div>
+      <h1 class="pop" style="--d:.28s">Teach students who <em>actually</em> want to learn</h1>
+      <p class="pop" style="--d:.42s">Join 450+ vetted educators teaching Maths, Sciences, Coding, English, and Quran online. We handle student matching, scheduling, and weekly payouts—you focus on great lessons.</p>
+      <div class="hero-btns pop" style="--d:.54s">
+        <a class="pill light" href="#apply">Start your application ↓</a>
+        <a class="pill" style="color:#fff;border-color:rgba(255,255,255,.4)" href="#perks">See tutor benefits</a>
+      </div>
+      <div class="hero-stats pop" style="--d:.66s">
+        <div><strong>40+</strong><span>Countries of students</span></div>
+        <div><strong>Weekly</strong><span>Direct payouts</span></div>
+        <div><strong>100%</strong><span>Flexible hours</span></div>
+      </div>
+    </div>
+
+    <!-- Interactive Earnings Estimator -->
+    <div class="calc-card pop" style="--d:.45s" aria-label="Monthly tutor earnings estimator">
+      <div class="calc-head">
+        <b>Estimate your income</b>
+        <span>NO FEES</span>
+      </div>
+      <div class="calc-amount">
+        <strong id="estMonthly">$960</strong>
+        <small>estimated / month</small>
+      </div>
+      <div class="slider-row">
+        <label for="hrsRange"><span>Hours per week</span><strong id="hrsVal">16 hrs</strong></label>
+        <input id="hrsRange" type="range" min="4" max="35" value="16">
+      </div>
+      <div class="slider-row">
+        <label for="rateRange"><span>Hourly rate (USD)</span><strong id="rateVal">$15 / hr</strong></label>
+        <input id="rateRange" type="range" min="8" max="40" value="15">
+      </div>
+      <div class="calc-note">
+        <span>Keep what you agree on.</span>
+        <strong id="estLessons">~64 lessons / mo</strong>
+      </div>
+    </div>
+  </header>
+</div>
+
+<!-- WHY TUTORS STAY -->
+<section id="perks" style="padding-top:46px;padding-bottom:64px">
+  <div class="perks-grid">
+    <article class="perk bp pop reveal">
+      <div class="ico">🗓️</div>
+      <h3>Your schedule</h3>
+      <p>Open only the hours you want—evenings, weekends, or full-time from anywhere.</p>
+    </article>
+    <article class="perk bg pop reveal" style="--d:.1s">
+      <div class="ico">🌍</div>
+      <h3>Steady students</h3>
+      <p>No bidding wars or cold pitching. Our advisors match students directly to your profile.</p>
+    </article>
+    <article class="perk bo pop reveal" style="--d:.2s">
+      <div class="ico">💳</div>
+      <h3>Reliable payouts</h3>
+      <p>Get paid every week via bank transfer, Payoneer, or Wise—no chasing invoices.</p>
+    </article>
+    <article class="perk bw pop reveal" style="--d:.3s">
+      <div class="ico" style="background:var(--p)">🖥️</div>
+      <h3>Built-in classroom</h3>
+      <p>Interactive whiteboard, lesson replays, and parent progress tools ready in one click.</p>
+    </article>
+  </div>
+</section>
+
+{% if submitted_app %}
+<!-- APPLICATION RECEIVED BANNER -->
+<div class="confirm-wrap" id="confirmed">
+  <div class="confirm-card cut">
+    <div>
+      <span style="display:inline-block;background:#fff;border:2px solid #000;border-radius:999px;padding:5px 14px;font-size:12px;font-weight:700;margin-bottom:12px">APPLICATION RECEIVED · {{ submitted_app.application_code }}</span>
+      <h2>Thank you, {{ submitted_app.full_name }}!</h2>
+      <p style="font-size:16px;margin-bottom:20px">Our recruitment team has your CV and profile. We review every application within <strong>1 business day</strong> and will reach out to schedule a short 15-minute demo lesson.</p>
+      <a class="pill dark" href="{% url 'home' %}">Return to home</a>
+    </div>
+    <div class="confirm-box">
+      <div><span>Reference</span><strong>{{ submitted_app.application_code }}</strong></div>
+      <div><span>Qualification</span><strong>{{ submitted_app.highest_qualification }}</strong></div>
+      <div><span>Subjects</span><strong>{{ submitted_app.subjects }}</strong></div>
+      <div><span>Availability</span><strong>{{ submitted_app.weekly_availability }}</strong></div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- TUTOR APPLICATION STUDIO -->
+<section id="apply">
+  <div class="apply-in">
+    <form method="post" action="{% url 'become_tutor' %}#apply" enctype="multipart/form-data" class="app-form" id="tutorForm" novalidate>
+      {% csrf_token %}
+
+      {% if form.errors %}
+      <div class="err-banner" role="alert">
+        Please review the highlighted fields below (including your CV upload) before submitting.
+      </div>
+      {% endif %}
+
+      <!-- SECTION 1: PERSONAL DETAILS -->
+      <div class="sec-card">
+        <div class="sec-top">
+          <h3>Personal &amp; contact details</h3>
+          <span class="sec-tag bp">01 / 04</span>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <label class="flabel" for="id_full_name">Full name <span class="req">*</span></label>
+            {{ form.full_name }}
+            {% if form.full_name.errors %}<ul class="field-err">{{ form.full_name.errors }}</ul>{% endif %}
+          </div>
+          <div>
+            <label class="flabel" for="id_email">Email address <span class="req">*</span></label>
+            {{ form.email }}
+            {% if form.email.errors %}<ul class="field-err">{{ form.email.errors }}</ul>{% endif %}
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <label class="flabel" for="id_phone">WhatsApp / Phone <span class="req">*</span></label>
+            {{ form.phone }}
+            {% if form.phone.errors %}<ul class="field-err">{{ form.phone.errors }}</ul>{% endif %}
+          </div>
+          <div>
+            <label class="flabel" for="id_city_country">City &amp; Country <span class="req">*</span></label>
+            {{ form.city_country }}
+            {% if form.city_country.errors %}<ul class="field-err">{{ form.city_country.errors }}</ul>{% endif %}
+          </div>
+        </div>
+
+        <div>
+          <label class="flabel" for="id_languages_spoken">Languages you can teach in <span class="req">*</span></label>
+          {{ form.languages_spoken }}
+          {% if form.languages_spoken.errors %}<ul class="field-err">{{ form.languages_spoken.errors }}</ul>{% endif %}
+        </div>
+      </div>
+
+      <!-- SECTION 2: QUALIFICATIONS & SUBJECTS -->
+      <div class="sec-card">
+        <div class="sec-top">
+          <h3>Academic credentials &amp; subjects</h3>
+          <span class="sec-tag bg">02 / 04</span>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <label class="flabel" for="id_highest_qualification">Highest qualification <span class="req">*</span></label>
+            {{ form.highest_qualification }}
+            {% if form.highest_qualification.errors %}<ul class="field-err">{{ form.highest_qualification.errors }}</ul>{% endif %}
+          </div>
+          <div>
+            <label class="flabel" for="id_years_experience">Teaching experience <span class="req">*</span></label>
+            {{ form.years_experience }}
+          </div>
+        </div>
+
+        <div>
+          <label class="flabel" for="id_institution">University / Institution <span class="req">*</span></label>
+          {{ form.institution }}
+          {% if form.institution.errors %}<ul class="field-err">{{ form.institution.errors }}</ul>{% endif %}
+        </div>
+
+        <div>
+          <span class="flabel">Subjects you can teach <span class="req">*</span></span>
+          <div class="chip-group">
+            {% for val, label in form.subjects_list.field.choices %}
+            <label class="chip-opt">
+              <input type="checkbox" name="subjects_list" value="{{ val }}" {% if val in form.subjects_list.value %}checked{% endif %}>
+              <span>{{ label }}</span>
+            </label>
+            {% endfor %}
+          </div>
+          {% if form.subjects_list.errors %}<ul class="field-err">{{ form.subjects_list.errors }}</ul>{% endif %}
+        </div>
+
+        <div>
+          <span class="flabel">Curricula &amp; exam boards <span class="req">*</span></span>
+          <div class="chip-group">
+            {% for val, label in form.curricula_list.field.choices %}
+            <label class="chip-opt">
+              <input type="checkbox" name="curricula_list" value="{{ val }}" {% if val in form.curricula_list.value %}checked{% endif %}>
+              <span>{{ label }}</span>
+            </label>
+            {% endfor %}
+          </div>
+          {% if form.curricula_list.errors %}<ul class="field-err">{{ form.curricula_list.errors }}</ul>{% endif %}
+        </div>
+      </div>
+
+      <!-- SECTION 3: AVAILABILITY & RATE -->
+      <div class="sec-card">
+        <div class="sec-top">
+          <h3>Availability &amp; rate</h3>
+          <span class="sec-tag bo">03 / 04</span>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <label class="flabel" for="id_weekly_availability">Weekly availability <span class="req">*</span></label>
+            {{ form.weekly_availability }}
+          </div>
+          <div>
+            <label class="flabel" for="id_expected_hourly_rate">Expected hourly rate (optional)</label>
+            {{ form.expected_hourly_rate }}
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 4: CV UPLOAD & TEACHING BIO -->
+      <div class="sec-card">
+        <div class="sec-top">
+          <h3>CV / Resume &amp; teaching pitch</h3>
+          <span class="sec-tag bp">04 / 04</span>
+        </div>
+
+        <div>
+          <span class="flabel">Upload your CV / Resume (PDF, DOC, DOCX · Max 5 MB) <span class="req">*</span></span>
+          <div class="dropzone" id="cvDropzone">
+            <input type="file" name="cv_file" id="id_cv_file" accept=".pdf,.doc,.docx" required>
+            <div class="dz-ico">📄</div>
+            <div class="dz-title">Click to browse or drag &amp; drop your CV here</div>
+            <div class="dz-sub">Include your degrees, certifications, and teaching history</div>
+            <div class="dz-file" id="cvFileName"></div>
+          </div>
+          {% if form.cv_file.errors %}<ul class="field-err">{{ form.cv_file.errors }}</ul>{% endif %}
+        </div>
+
+        <div>
+          <label class="flabel" for="id_portfolio_or_video_url">Intro video or LinkedIn URL (optional)</label>
+          {{ form.portfolio_or_video_url }}
+          {% if form.portfolio_or_video_url.errors %}<ul class="field-err">{{ form.portfolio_or_video_url.errors }}</ul>{% endif %}
+        </div>
+
+        <div>
+          <label class="flabel" for="id_teaching_bio">Short teaching bio <span class="req">*</span></label>
+          {{ form.teaching_bio }}
+          {% if form.teaching_bio.errors %}<ul class="field-err">{{ form.teaching_bio.errors }}</ul>{% endif %}
+        </div>
+      </div>
+
+      <!-- SUBMIT BAR -->
+      <div class="submit-bar bo cut">
+        <div>
+          <h3 style="font-size:28px;margin-bottom:4px">Submit your tutor application</h3>
+          <p style="font-size:15px">Our team replies within 1 business day with next steps.</p>
+        </div>
+        <button class="pill dark" type="submit">Send application →</button>
+      </div>
+    </form>
+
+    <!-- STICKY SIDEBAR: LIVE TUTOR PROFILE PREVIEW -->
+    <aside class="side">
+      <div class="preview-card">
+        <div class="pv-head">
+          <div class="pv-avatar" id="pvAvatar">T</div>
+          <div>
+            <h4 id="pvName">Your Name</h4>
+            <small id="pvQual">Qualification · Institution</small>
+          </div>
+        </div>
+        <div class="pv-body">
+          <div class="pv-tags" id="pvSubjects">
+            <span>Select subjects</span>
+          </div>
+          <p class="pv-bio" id="pvBio">Your short teaching bio will appear here—this is how families get to know your style before booking.</p>
+          <div class="pv-meta">
+            <span id="pvExp">1–2 years exp</span>
+            <span id="pvAvail">10–20 hrs/wk</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="process-card">
+        <h4>How hiring works</h4>
+        <ol>
+          <li><strong>Submit your profile &amp; CV</strong> (takes ~3 minutes).</li>
+          <li><strong>15-minute live demo</strong> with our academic lead.</li>
+          <li><strong>Go live</strong> and get matched with your first students.</li>
+        </ol>
+      </div>
+    </aside>
+  </div>
+</section>
+
+{% include 'advanced/footer.html' %}
+
+<script>
+/* 1. OPENING ANIMATION */
+(function initLoader() {
+  var loader = document.getElementById('loader');
+  if (!loader) return;
+  setTimeout(function () { loader.classList.add('go'); }, 120);
+  setTimeout(function () {
+    loader.classList.add('done');
+    document.body.classList.add('ready');
+  }, 950);
+  setTimeout(function () { loader.style.display = 'none'; }, 1950);
+})();
+
+/* 2. MONTHLY EARNINGS ESTIMATOR */
+(function initCalc() {
+  var hrs = document.getElementById('hrsRange');
+  var rate = document.getElementById('rateRange');
+  function updateCalc() {
+    var h = Number(hrs.value);
+    var r = Number(rate.value);
+    var monthly = h * r * 4;
+    document.getElementById('hrsVal').textContent = h + ' hrs';
+    document.getElementById('rateVal').textContent = '$' + r + ' / hr';
+    document.getElementById('estMonthly').textContent = '$' + monthly.toLocaleString();
+    document.getElementById('estLessons').textContent = '~' + (h * 4) + ' lessons / mo';
+  }
+  hrs.addEventListener('input', updateCalc);
+  rate.addEventListener('input', updateCalc);
+  updateCalc();
+})();
+
+/* 3. LIVE TUTOR PROFILE PREVIEW + CV DROPZONE */
+(function initTutorFormUI() {
+  var form = document.getElementById('tutorForm');
+  var nameEl = document.getElementById('id_full_name');
+  var qualEl = document.getElementById('id_highest_qualification');
+  var instEl = document.getElementById('id_institution');
+  var expEl = document.getElementById('id_years_experience');
+  var availEl = document.getElementById('id_weekly_availability');
+  var bioEl = document.getElementById('id_teaching_bio');
+
+  function syncPreview() {
+    var name = nameEl.value.trim();
+    document.getElementById('pvName').textContent = name || 'Your Name';
+    document.getElementById('pvAvatar').textContent = name ? name.charAt(0).toUpperCase() : 'T';
+
+    var qual = qualEl.value || 'Qualification';
+    var inst = instEl.value.trim();
+    document.getElementById('pvQual').textContent = inst ? qual + ' · ' + inst : qual;
+
+    var checked = form.querySelectorAll('input[name="subjects_list"]:checked');
+    var subWrap = document.getElementById('pvSubjects');
+    if (checked.length) {
+      subWrap.innerHTML = Array.prototype.map.call(checked, function (c) {
+        return '<span>' + c.value + '</span>';
+      }).join('');
+    } else {
+      subWrap.innerHTML = '<span>Select subjects</span>';
+    }
+
+    var bio = bioEl.value.trim();
+    document.getElementById('pvBio').textContent = bio || 'Your short teaching bio will appear here—this is how families get to know your style before booking.';
+    document.getElementById('pvExp').textContent = expEl.value + ' exp';
+    document.getElementById('pvAvail').textContent = availEl.value;
+  }
+
+  form.addEventListener('input', syncPreview);
+  form.addEventListener('change', syncPreview);
+  syncPreview();
+
+  // CV file input feedback
+  var fileInput = document.getElementById('id_cv_file');
+  var fileBadge = document.getElementById('cvFileName');
+  var dz = document.getElementById('cvDropzone');
+
+  fileInput.addEventListener('change', function () {
+    if (fileInput.files && fileInput.files[0]) {
+      var f = fileInput.files[0];
+      var kb = Math.max(1, Math.round(f.size / 1024));
+      fileBadge.textContent = '✓ ' + f.name + ' (' + kb + ' KB)';
+      fileBadge.classList.add('show');
+    } else {
+      fileBadge.classList.remove('show');
+    }
+  });
+
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    dz.addEventListener(ev, function () { dz.classList.add('drag'); });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    dz.addEventListener(ev, function () { dz.classList.remove('drag'); });
+  });
+})();
+
+/* 4. SCROLL REVEAL */
+var obs = new IntersectionObserver(function (entries) {
+  entries.forEach(function (e) {
+    if (e.isIntersecting) {
+      e.target.classList.add('show');
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.14 });
+document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+</script>
+</body>
+</html>
